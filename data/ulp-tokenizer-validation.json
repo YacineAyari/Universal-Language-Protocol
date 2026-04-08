@@ -1,0 +1,858 @@
+{
+  "tokenizer": "cl100k_base (tiktoken)",
+  "total_candidates": 81,
+  "passed": 62,
+  "failed": 19,
+  "failed_morphemes": [
+    "ekstr",
+    "ekspl",
+    "klas",
+    "synth",
+    "konv",
+    "refor",
+    "morf",
+    "komp",
+    "deu",
+    "zho",
+    "jpn",
+    "simpl",
+    "brev",
+    "humor",
+    "poli",
+    "qer",
+    "kond",
+    "cib",
+    "kod"
+  ],
+  "results": {
+    "gen": {
+      "type": "action",
+      "means": "write, generate, create",
+      "tiktoken_tokens": 1,
+      "tiktoken_ids": [
+        4469
+      ],
+      "llama_tokens": null,
+      "passed": true
+    },
+    "ekstr": {
+      "type": "action",
+      "means": "extract, pull, get, find",
+      "tiktoken_tokens": 2,
+      "tiktoken_ids": [
+        1247,
+        496
+      ],
+      "llama_tokens": null,
+      "passed": false
+    },
+    "impl": {
+      "type": "action",
+      "means": "implement, build, code",
+      "tiktoken_tokens": 1,
+      "tiktoken_ids": [
+        6517
+      ],
+      "llama_tokens": null,
+      "passed": true
+    },
+    "imag": {
+      "type": "action",
+      "means": "imagine, act as, roleplay",
+      "tiktoken_tokens": 1,
+      "tiktoken_ids": [
+        29116
+      ],
+      "llama_tokens": null,
+      "passed": true
+    },
+    "rank": {
+      "type": "action",
+      "means": "rate, rank, score",
+      "tiktoken_tokens": 1,
+      "tiktoken_ids": [
+        13430
+      ],
+      "llama_tokens": null,
+      "passed": true
+    },
+    "fmt": {
+      "type": "action",
+      "means": "format, structure",
+      "tiktoken_tokens": 1,
+      "tiktoken_ids": [
+        12784
+      ],
+      "llama_tokens": null,
+      "passed": true
+    },
+    "ekspl": {
+      "type": "action",
+      "means": "explain, describe, clarify",
+      "tiktoken_tokens": 2,
+      "tiktoken_ids": [
+        21854,
+        501
+      ],
+      "llama_tokens": null,
+      "passed": false
+    },
+    "list": {
+      "type": "action",
+      "means": "list, enumerate",
+      "tiktoken_tokens": 1,
+      "tiktoken_ids": [
+        1638
+      ],
+      "llama_tokens": null,
+      "passed": true
+    },
+    "klas": {
+      "type": "action",
+      "means": "classify, categorize, tag",
+      "tiktoken_tokens": 2,
+      "tiktoken_ids": [
+        10784,
+        300
+      ],
+      "llama_tokens": null,
+      "passed": false
+    },
+    "pars": {
+      "type": "action",
+      "means": "parse, read",
+      "tiktoken_tokens": 1,
+      "tiktoken_ids": [
+        73480
+      ],
+      "llama_tokens": null,
+      "passed": true
+    },
+    "eval": {
+      "type": "action",
+      "means": "analyze, evaluate, review",
+      "tiktoken_tokens": 1,
+      "tiktoken_ids": [
+        14504
+      ],
+      "llama_tokens": null,
+      "passed": true
+    },
+    "test": {
+      "type": "action",
+      "means": "test",
+      "tiktoken_tokens": 1,
+      "tiktoken_ids": [
+        1985
+      ],
+      "llama_tokens": null,
+      "passed": true
+    },
+    "valid": {
+      "type": "action",
+      "means": "validate, verify, check",
+      "tiktoken_tokens": 1,
+      "tiktoken_ids": [
+        1930
+      ],
+      "llama_tokens": null,
+      "passed": true
+    },
+    "optim": {
+      "type": "action",
+      "means": "optimize, improve",
+      "tiktoken_tokens": 1,
+      "tiktoken_ids": [
+        19680
+      ],
+      "llama_tokens": null,
+      "passed": true
+    },
+    "synth": {
+      "type": "action",
+      "means": "summarize, recap",
+      "tiktoken_tokens": 2,
+      "tiktoken_ids": [
+        20960,
+        339
+      ],
+      "llama_tokens": null,
+      "passed": false
+    },
+    "konv": {
+      "type": "action",
+      "means": "convert, transform",
+      "tiktoken_tokens": 2,
+      "tiktoken_ids": [
+        40637,
+        85
+      ],
+      "llama_tokens": null,
+      "passed": false
+    },
+    "refor": {
+      "type": "action",
+      "means": "rewrite, rephrase, refactor",
+      "tiktoken_tokens": 2,
+      "tiktoken_ids": [
+        1116,
+        269
+      ],
+      "llama_tokens": null,
+      "passed": false
+    },
+    "morf": {
+      "type": "action",
+      "means": "translate",
+      "tiktoken_tokens": 2,
+      "tiktoken_ids": [
+        76,
+        33942
+      ],
+      "llama_tokens": null,
+      "passed": false
+    },
+    "komp": {
+      "type": "action",
+      "means": "compare, contrast",
+      "tiktoken_tokens": 2,
+      "tiktoken_ids": [
+        74,
+        14773
+      ],
+      "llama_tokens": null,
+      "passed": false
+    },
+    "rol": {
+      "type": "domain",
+      "means": "role/persona",
+      "tiktoken_tokens": 1,
+      "tiktoken_ids": [
+        1098
+      ],
+      "llama_tokens": null,
+      "passed": true
+    },
+    "exp": {
+      "type": "domain",
+      "means": "expert",
+      "tiktoken_tokens": 1,
+      "tiktoken_ids": [
+        4683
+      ],
+      "llama_tokens": null,
+      "passed": true
+    },
+    "jur": {
+      "type": "domain",
+      "means": "legal/juridique",
+      "tiktoken_tokens": 1,
+      "tiktoken_ids": [
+        87977
+      ],
+      "llama_tokens": null,
+      "passed": true
+    },
+    "med": {
+      "type": "domain",
+      "means": "medical",
+      "tiktoken_tokens": 1,
+      "tiktoken_ids": [
+        2106
+      ],
+      "llama_tokens": null,
+      "passed": true
+    },
+    "fin": {
+      "type": "domain",
+      "means": "finance",
+      "tiktoken_tokens": 1,
+      "tiktoken_ids": [
+        5589
+      ],
+      "llama_tokens": null,
+      "passed": true
+    },
+    "edu": {
+      "type": "domain",
+      "means": "education",
+      "tiktoken_tokens": 1,
+      "tiktoken_ids": [
+        56201
+      ],
+      "llama_tokens": null,
+      "passed": true
+    },
+    "sci": {
+      "type": "domain",
+      "means": "science",
+      "tiktoken_tokens": 1,
+      "tiktoken_ids": [
+        54927
+      ],
+      "llama_tokens": null,
+      "passed": true
+    },
+    "dev": {
+      "type": "domain",
+      "means": "development/tech",
+      "tiktoken_tokens": 1,
+      "tiktoken_ids": [
+        3667
+      ],
+      "llama_tokens": null,
+      "passed": true
+    },
+    "tbl": {
+      "type": "fmt_value",
+      "means": "table",
+      "tiktoken_tokens": 1,
+      "tiktoken_ids": [
+        18555
+      ],
+      "llama_tokens": null,
+      "passed": true
+    },
+    "json": {
+      "type": "fmt_value",
+      "means": "JSON",
+      "tiktoken_tokens": 1,
+      "tiktoken_ids": [
+        2285
+      ],
+      "llama_tokens": null,
+      "passed": true
+    },
+    "md": {
+      "type": "fmt_value",
+      "means": "markdown",
+      "tiktoken_tokens": 1,
+      "tiktoken_ids": [
+        2329
+      ],
+      "llama_tokens": null,
+      "passed": true
+    },
+    "csv": {
+      "type": "fmt_value",
+      "means": "CSV",
+      "tiktoken_tokens": 1,
+      "tiktoken_ids": [
+        18596
+      ],
+      "llama_tokens": null,
+      "passed": true
+    },
+    "html": {
+      "type": "fmt_value",
+      "means": "HTML",
+      "tiktoken_tokens": 1,
+      "tiktoken_ids": [
+        1580
+      ],
+      "llama_tokens": null,
+      "passed": true
+    },
+    "bul": {
+      "type": "fmt_value",
+      "means": "bullet points",
+      "tiktoken_tokens": 1,
+      "tiktoken_ids": [
+        16501
+      ],
+      "llama_tokens": null,
+      "passed": true
+    },
+    "par": {
+      "type": "fmt_value",
+      "means": "paragraph",
+      "tiktoken_tokens": 1,
+      "tiktoken_ids": [
+        1768
+      ],
+      "llama_tokens": null,
+      "passed": true
+    },
+    "step": {
+      "type": "fmt_value",
+      "means": "step by step",
+      "tiktoken_tokens": 1,
+      "tiktoken_ids": [
+        9710
+      ],
+      "llama_tokens": null,
+      "passed": true
+    },
+    "rap": {
+      "type": "fmt_value",
+      "means": "report",
+      "tiktoken_tokens": 1,
+      "tiktoken_ids": [
+        4714
+      ],
+      "llama_tokens": null,
+      "passed": true
+    },
+    "nar": {
+      "type": "fmt_value",
+      "means": "narrative/story",
+      "tiktoken_tokens": 1,
+      "tiktoken_ids": [
+        52757
+      ],
+      "llama_tokens": null,
+      "passed": true
+    },
+    "kor": {
+      "type": "language",
+      "means": "한국어",
+      "tiktoken_tokens": 1,
+      "tiktoken_ids": [
+        41817
+      ],
+      "llama_tokens": null,
+      "passed": true
+    },
+    "eng": {
+      "type": "language",
+      "means": "English",
+      "tiktoken_tokens": 1,
+      "tiktoken_ids": [
+        833
+      ],
+      "llama_tokens": null,
+      "passed": true
+    },
+    "fra": {
+      "type": "language",
+      "means": "Français",
+      "tiktoken_tokens": 1,
+      "tiktoken_ids": [
+        43389
+      ],
+      "llama_tokens": null,
+      "passed": true
+    },
+    "esp": {
+      "type": "language",
+      "means": "Español",
+      "tiktoken_tokens": 1,
+      "tiktoken_ids": [
+        25632
+      ],
+      "llama_tokens": null,
+      "passed": true
+    },
+    "deu": {
+      "type": "language",
+      "means": "Deutsch",
+      "tiktoken_tokens": 2,
+      "tiktoken_ids": [
+        451,
+        84
+      ],
+      "llama_tokens": null,
+      "passed": false
+    },
+    "zho": {
+      "type": "language",
+      "means": "中文",
+      "tiktoken_tokens": 2,
+      "tiktoken_ids": [
+        89,
+        6292
+      ],
+      "llama_tokens": null,
+      "passed": false
+    },
+    "jpn": {
+      "type": "language",
+      "means": "日本語",
+      "tiktoken_tokens": 2,
+      "tiktoken_ids": [
+        73,
+        20553
+      ],
+      "llama_tokens": null,
+      "passed": false
+    },
+    "por": {
+      "type": "language",
+      "means": "Português",
+      "tiktoken_tokens": 1,
+      "tiktoken_ids": [
+        4406
+      ],
+      "llama_tokens": null,
+      "passed": true
+    },
+    "ita": {
+      "type": "language",
+      "means": "Italiano",
+      "tiktoken_tokens": 1,
+      "tiktoken_ids": [
+        6388
+      ],
+      "llama_tokens": null,
+      "passed": true
+    },
+    "rus": {
+      "type": "language",
+      "means": "Русский",
+      "tiktoken_tokens": 1,
+      "tiktoken_ids": [
+        20962
+      ],
+      "llama_tokens": null,
+      "passed": true
+    },
+    "ara": {
+      "type": "language",
+      "means": "العربية",
+      "tiktoken_tokens": 1,
+      "tiktoken_ids": [
+        5169
+      ],
+      "llama_tokens": null,
+      "passed": true
+    },
+    "hin": {
+      "type": "language",
+      "means": "हिन्दी",
+      "tiktoken_tokens": 1,
+      "tiktoken_ids": [
+        42657
+      ],
+      "llama_tokens": null,
+      "passed": true
+    },
+    "ton": {
+      "type": "mod_type",
+      "means": "tone/register",
+      "tiktoken_tokens": 1,
+      "tiktoken_ids": [
+        783
+      ],
+      "llama_tokens": null,
+      "passed": true
+    },
+    "lon": {
+      "type": "mod_type",
+      "means": "length",
+      "tiktoken_tokens": 1,
+      "tiktoken_ids": [
+        12490
+      ],
+      "llama_tokens": null,
+      "passed": true
+    },
+    "lang": {
+      "type": "mod_type",
+      "means": "target language",
+      "tiktoken_tokens": 1,
+      "tiktoken_ids": [
+        5317
+      ],
+      "llama_tokens": null,
+      "passed": true
+    },
+    "urg": {
+      "type": "mod_type",
+      "means": "urgency",
+      "tiktoken_tokens": 1,
+      "tiktoken_ids": [
+        5673
+      ],
+      "llama_tokens": null,
+      "passed": true
+    },
+    "cert": {
+      "type": "mod_type",
+      "means": "certainty level",
+      "tiktoken_tokens": 1,
+      "tiktoken_ids": [
+        12525
+      ],
+      "llama_tokens": null,
+      "passed": true
+    },
+    "pub": {
+      "type": "mod_type",
+      "means": "target audience",
+      "tiktoken_tokens": 1,
+      "tiktoken_ids": [
+        9780
+      ],
+      "llama_tokens": null,
+      "passed": true
+    },
+    "simpl": {
+      "type": "mod_value",
+      "means": "simple",
+      "tiktoken_tokens": 2,
+      "tiktoken_ids": [
+        82,
+        6517
+      ],
+      "llama_tokens": null,
+      "passed": false
+    },
+    "pro": {
+      "type": "mod_value",
+      "means": "professional",
+      "tiktoken_tokens": 1,
+      "tiktoken_ids": [
+        782
+      ],
+      "llama_tokens": null,
+      "passed": true
+    },
+    "inf": {
+      "type": "mod_value",
+      "means": "informal",
+      "tiktoken_tokens": 1,
+      "tiktoken_ids": [
+        13885
+      ],
+      "llama_tokens": null,
+      "passed": true
+    },
+    "brev": {
+      "type": "mod_value",
+      "means": "short/brief",
+      "tiktoken_tokens": 2,
+      "tiktoken_ids": [
+        65,
+        7430
+      ],
+      "llama_tokens": null,
+      "passed": false
+    },
+    "det": {
+      "type": "mod_value",
+      "means": "detailed",
+      "tiktoken_tokens": 1,
+      "tiktoken_ids": [
+        19842
+      ],
+      "llama_tokens": null,
+      "passed": true
+    },
+    "form": {
+      "type": "mod_value",
+      "means": "formal",
+      "tiktoken_tokens": 1,
+      "tiktoken_ids": [
+        630
+      ],
+      "llama_tokens": null,
+      "passed": true
+    },
+    "tech": {
+      "type": "mod_value",
+      "means": "technical",
+      "tiktoken_tokens": 1,
+      "tiktoken_ids": [
+        18261
+      ],
+      "llama_tokens": null,
+      "passed": true
+    },
+    "humor": {
+      "type": "mod_value",
+      "means": "humorous/funny",
+      "tiktoken_tokens": 2,
+      "tiktoken_ids": [
+        28400,
+        269
+      ],
+      "llama_tokens": null,
+      "passed": false
+    },
+    "ami": {
+      "type": "mod_value",
+      "means": "friendly",
+      "tiktoken_tokens": 1,
+      "tiktoken_ids": [
+        10830
+      ],
+      "llama_tokens": null,
+      "passed": true
+    },
+    "poli": {
+      "type": "mod_value",
+      "means": "polite",
+      "tiktoken_tokens": 2,
+      "tiktoken_ids": [
+        10097,
+        72
+      ],
+      "llama_tokens": null,
+      "passed": false
+    },
+    "tri": {
+      "type": "numeric",
+      "means": "3",
+      "tiktoken_tokens": 1,
+      "tiktoken_ids": [
+        23254
+      ],
+      "llama_tokens": null,
+      "passed": true
+    },
+    "pent": {
+      "type": "numeric",
+      "means": "5",
+      "tiktoken_tokens": 1,
+      "tiktoken_ids": [
+        46225
+      ],
+      "llama_tokens": null,
+      "passed": true
+    },
+    "dek": {
+      "type": "numeric",
+      "means": "10",
+      "tiktoken_tokens": 1,
+      "tiktoken_ids": [
+        77373
+      ],
+      "llama_tokens": null,
+      "passed": true
+    },
+    "qer": {
+      "type": "structure",
+      "means": "question",
+      "tiktoken_tokens": 2,
+      "tiktoken_ids": [
+        80,
+        261
+      ],
+      "llama_tokens": null,
+      "passed": false
+    },
+    "kond": {
+      "type": "structure",
+      "means": "condition/if",
+      "tiktoken_tokens": 2,
+      "tiktoken_ids": [
+        74,
+        2159
+      ],
+      "llama_tokens": null,
+      "passed": false
+    },
+    "neg": {
+      "type": "structure",
+      "means": "negation",
+      "tiktoken_tokens": 1,
+      "tiktoken_ids": [
+        29875
+      ],
+      "llama_tokens": null,
+      "passed": true
+    },
+    "rez": {
+      "type": "structure",
+      "means": "result",
+      "tiktoken_tokens": 1,
+      "tiktoken_ids": [
+        23577
+      ],
+      "llama_tokens": null,
+      "passed": true
+    },
+    "prev": {
+      "type": "structure",
+      "means": "previous",
+      "tiktoken_tokens": 1,
+      "tiktoken_ids": [
+        10084
+      ],
+      "llama_tokens": null,
+      "passed": true
+    },
+    "akt": {
+      "type": "structure",
+      "means": "action/task",
+      "tiktoken_tokens": 1,
+      "tiktoken_ids": [
+        10114
+      ],
+      "llama_tokens": null,
+      "passed": true
+    },
+    "lim": {
+      "type": "structure",
+      "means": "limit/constraint",
+      "tiktoken_tokens": 1,
+      "tiktoken_ids": [
+        4763
+      ],
+      "llama_tokens": null,
+      "passed": true
+    },
+    "cib": {
+      "type": "target",
+      "means": "target (generic)",
+      "tiktoken_tokens": 2,
+      "tiktoken_ids": [
+        66,
+        581
+      ],
+      "llama_tokens": null,
+      "passed": false
+    },
+    "txt": {
+      "type": "target",
+      "means": "input text",
+      "tiktoken_tokens": 1,
+      "tiktoken_ids": [
+        8754
+      ],
+      "llama_tokens": null,
+      "passed": true
+    },
+    "kod": {
+      "type": "target",
+      "means": "code",
+      "tiktoken_tokens": 2,
+      "tiktoken_ids": [
+        74,
+        347
+      ],
+      "llama_tokens": null,
+      "passed": false
+    },
+    "dat": {
+      "type": "target",
+      "means": "data",
+      "tiktoken_tokens": 1,
+      "tiktoken_ids": [
+        6036
+      ],
+      "llama_tokens": null,
+      "passed": true
+    },
+    "usr": {
+      "type": "target",
+      "means": "user",
+      "tiktoken_tokens": 1,
+      "tiktoken_ids": [
+        7208
+      ],
+      "llama_tokens": null,
+      "passed": true
+    },
+    "doc": {
+      "type": "target",
+      "means": "document",
+      "tiktoken_tokens": 1,
+      "tiktoken_ids": [
+        5349
+      ],
+      "llama_tokens": null,
+      "passed": true
+    }
+  }
+}

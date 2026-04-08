@@ -1,0 +1,480 @@
+{
+  "gen": {
+    "type": "action",
+    "frequency": 57001,
+    "maps_to": [
+      "write",
+      "generate",
+      "create",
+      "compose",
+      "draft"
+    ],
+    "estimated_bpe_tokens": 1
+  },
+  "ekstr": {
+    "type": "action",
+    "frequency": 25981,
+    "maps_to": [
+      "extract",
+      "pull",
+      "get",
+      "find",
+      "identify"
+    ],
+    "estimated_bpe_tokens": 1
+  },
+  "impl": {
+    "type": "action",
+    "frequency": 25960,
+    "maps_to": [
+      "implement",
+      "build",
+      "code",
+      "develop",
+      "program"
+    ],
+    "estimated_bpe_tokens": 1
+  },
+  "imag": {
+    "type": "action",
+    "frequency": 25247,
+    "maps_to": [
+      "imagine",
+      "pretend",
+      "act as",
+      "roleplay",
+      "you are"
+    ],
+    "estimated_bpe_tokens": 1
+  },
+  "rank": {
+    "type": "action",
+    "frequency": 19412,
+    "maps_to": [
+      "rate",
+      "rank",
+      "score"
+    ],
+    "estimated_bpe_tokens": 1
+  },
+  "fmt": {
+    "type": "action",
+    "frequency": 14947,
+    "maps_to": [
+      "format",
+      "formater",
+      "structure"
+    ],
+    "estimated_bpe_tokens": 1
+  },
+  "ekspl": {
+    "type": "action",
+    "frequency": 12945,
+    "maps_to": [
+      "explain",
+      "describe",
+      "clarify",
+      "define",
+      "elaborate"
+    ],
+    "estimated_bpe_tokens": 1
+  },
+  "list": {
+    "type": "action",
+    "frequency": 10907,
+    "maps_to": [
+      "list",
+      "enumerate",
+      "lister"
+    ],
+    "estimated_bpe_tokens": 1
+  },
+  "klas": {
+    "type": "action",
+    "frequency": 9257,
+    "maps_to": [
+      "classify",
+      "categorize",
+      "categorise",
+      "sort",
+      "tag"
+    ],
+    "estimated_bpe_tokens": 1
+  },
+  "pars": {
+    "type": "action",
+    "frequency": 8003,
+    "maps_to": [
+      "parse",
+      "read"
+    ],
+    "estimated_bpe_tokens": 1
+  },
+  "eval": {
+    "type": "action",
+    "frequency": 5991,
+    "maps_to": [
+      "analyze",
+      "analyse",
+      "evaluate",
+      "assess",
+      "review"
+    ],
+    "estimated_bpe_tokens": 1
+  },
+  "kor": {
+    "type": "language",
+    "frequency": 0,
+    "maps_to": [
+      "한국어"
+    ],
+    "estimated_bpe_tokens": 1
+  },
+  "test": {
+    "type": "action",
+    "frequency": 5624,
+    "maps_to": [
+      "test",
+      "tester"
+    ],
+    "estimated_bpe_tokens": 1
+  },
+  "valid": {
+    "type": "action",
+    "frequency": 3371,
+    "maps_to": [
+      "validate",
+      "verify",
+      "check",
+      "vérifie",
+      "valider"
+    ],
+    "estimated_bpe_tokens": 1
+  },
+  "optim": {
+    "type": "action",
+    "frequency": 3245,
+    "maps_to": [
+      "optimize",
+      "improve",
+      "enhance",
+      "optimise",
+      "optimiser"
+    ],
+    "estimated_bpe_tokens": 1
+  },
+  "synth": {
+    "type": "action",
+    "frequency": 2773,
+    "maps_to": [
+      "summarize",
+      "summarise",
+      "sum up",
+      "résume",
+      "résumer"
+    ],
+    "estimated_bpe_tokens": 1
+  },
+  "konv": {
+    "type": "action",
+    "frequency": 2545,
+    "maps_to": [
+      "convert",
+      "transform",
+      "convertir"
+    ],
+    "estimated_bpe_tokens": 1
+  },
+  "refor": {
+    "type": "action",
+    "frequency": 2464,
+    "maps_to": [
+      "rewrite",
+      "rephrase",
+      "paraphrase",
+      "refactor",
+      "reformulate"
+    ],
+    "estimated_bpe_tokens": 1
+  },
+  "morf": {
+    "type": "action",
+    "frequency": 1680,
+    "maps_to": [
+      "translate",
+      "traduis",
+      "traduire",
+      "traduce",
+      "übersetze"
+    ],
+    "estimated_bpe_tokens": 1
+  },
+  "komp": {
+    "type": "action",
+    "frequency": 1588,
+    "maps_to": [
+      "compare",
+      "contrast",
+      "differentiate"
+    ],
+    "estimated_bpe_tokens": 1
+  },
+  "simpl": {
+    "type": "action",
+    "frequency": 241,
+    "maps_to": [
+      "simplify",
+      "simplifier",
+      "dumb down"
+    ],
+    "estimated_bpe_tokens": 1
+  },
+  "ton": {
+    "type": "modifier_type",
+    "frequency": 14428,
+    "maps_to": [
+      "ton"
+    ],
+    "estimated_bpe_tokens": 1
+  },
+  "lon": {
+    "type": "modifier_type",
+    "frequency": 21195,
+    "maps_to": [
+      "lon"
+    ],
+    "estimated_bpe_tokens": 1
+  },
+  "lang": {
+    "type": "modifier_type",
+    "frequency": 2369,
+    "maps_to": [
+      "lang"
+    ],
+    "estimated_bpe_tokens": 1
+  },
+  "urg": {
+    "type": "modifier_type",
+    "frequency": 14428,
+    "maps_to": [
+      "urg"
+    ],
+    "estimated_bpe_tokens": 1
+  },
+  "cert": {
+    "type": "modifier_type",
+    "frequency": 14428,
+    "maps_to": [
+      "cert"
+    ],
+    "estimated_bpe_tokens": 1
+  },
+  "pro": {
+    "type": "modifier_value",
+    "frequency": 0,
+    "maps_to": [
+      "professional"
+    ],
+    "estimated_bpe_tokens": 1
+  },
+  "inf": {
+    "type": "modifier_value",
+    "frequency": 0,
+    "maps_to": [
+      "informal"
+    ],
+    "estimated_bpe_tokens": 1
+  },
+  "brev": {
+    "type": "modifier_value",
+    "frequency": 0,
+    "maps_to": [
+      "short/brief"
+    ],
+    "estimated_bpe_tokens": 1
+  },
+  "det": {
+    "type": "modifier_value",
+    "frequency": 0,
+    "maps_to": [
+      "detailed"
+    ],
+    "estimated_bpe_tokens": 1
+  },
+  "form": {
+    "type": "modifier_value",
+    "frequency": 0,
+    "maps_to": [
+      "formal"
+    ],
+    "estimated_bpe_tokens": 1
+  },
+  "cib": {
+    "type": "target",
+    "frequency": 0,
+    "maps_to": [
+      "target"
+    ],
+    "estimated_bpe_tokens": 1
+  },
+  "txt": {
+    "type": "target",
+    "frequency": 0,
+    "maps_to": [
+      "input text"
+    ],
+    "estimated_bpe_tokens": 1
+  },
+  "kod": {
+    "type": "target",
+    "frequency": 0,
+    "maps_to": [
+      "code"
+    ],
+    "estimated_bpe_tokens": 1
+  },
+  "dat": {
+    "type": "target",
+    "frequency": 0,
+    "maps_to": [
+      "data"
+    ],
+    "estimated_bpe_tokens": 1
+  },
+  "usr": {
+    "type": "target",
+    "frequency": 0,
+    "maps_to": [
+      "user"
+    ],
+    "estimated_bpe_tokens": 1
+  },
+  "qer": {
+    "type": "structure",
+    "frequency": 0,
+    "maps_to": [
+      "question"
+    ],
+    "estimated_bpe_tokens": 1
+  },
+  "kond": {
+    "type": "structure",
+    "frequency": 0,
+    "maps_to": [
+      "condition/if"
+    ],
+    "estimated_bpe_tokens": 1
+  },
+  "neg": {
+    "type": "structure",
+    "frequency": 0,
+    "maps_to": [
+      "negation"
+    ],
+    "estimated_bpe_tokens": 1
+  },
+  "rez": {
+    "type": "structure",
+    "frequency": 0,
+    "maps_to": [
+      "result"
+    ],
+    "estimated_bpe_tokens": 1
+  },
+  "prev": {
+    "type": "structure",
+    "frequency": 0,
+    "maps_to": [
+      "previous"
+    ],
+    "estimated_bpe_tokens": 1
+  },
+  "fra": {
+    "type": "language",
+    "frequency": 0,
+    "maps_to": [
+      "français"
+    ],
+    "estimated_bpe_tokens": 1
+  },
+  "eng": {
+    "type": "language",
+    "frequency": 0,
+    "maps_to": [
+      "english"
+    ],
+    "estimated_bpe_tokens": 1
+  },
+  "esp": {
+    "type": "language",
+    "frequency": 0,
+    "maps_to": [
+      "español"
+    ],
+    "estimated_bpe_tokens": 1
+  },
+  "deu": {
+    "type": "language",
+    "frequency": 0,
+    "maps_to": [
+      "deutsch"
+    ],
+    "estimated_bpe_tokens": 1
+  },
+  "zho": {
+    "type": "language",
+    "frequency": 0,
+    "maps_to": [
+      "中文"
+    ],
+    "estimated_bpe_tokens": 1
+  },
+  "jpn": {
+    "type": "language",
+    "frequency": 0,
+    "maps_to": [
+      "日本語"
+    ],
+    "estimated_bpe_tokens": 1
+  },
+  "por": {
+    "type": "language",
+    "frequency": 0,
+    "maps_to": [
+      "português"
+    ],
+    "estimated_bpe_tokens": 1
+  },
+  "ita": {
+    "type": "language",
+    "frequency": 0,
+    "maps_to": [
+      "italiano"
+    ],
+    "estimated_bpe_tokens": 1
+  },
+  "rus": {
+    "type": "language",
+    "frequency": 0,
+    "maps_to": [
+      "русский"
+    ],
+    "estimated_bpe_tokens": 1
+  },
+  "ara": {
+    "type": "language",
+    "frequency": 0,
+    "maps_to": [
+      "العربية"
+    ],
+    "estimated_bpe_tokens": 1
+  },
+  "hin": {
+    "type": "language",
+    "frequency": 0,
+    "maps_to": [
+      "हिन्दी"
+    ],
+    "estimated_bpe_tokens": 1
+  }
+}

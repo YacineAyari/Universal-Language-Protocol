@@ -1,0 +1,642 @@
+{
+  "gen": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      4469
+    ],
+    "type": "action",
+    "means": "write, generate, create"
+  },
+  "impl": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      6517
+    ],
+    "type": "action",
+    "means": "implement, build, code"
+  },
+  "imag": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      29116
+    ],
+    "type": "action",
+    "means": "imagine, act as, roleplay"
+  },
+  "rank": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      13430
+    ],
+    "type": "action",
+    "means": "rate, rank, score"
+  },
+  "fmt": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      12784
+    ],
+    "type": "action",
+    "means": "format, structure"
+  },
+  "list": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      1638
+    ],
+    "type": "action",
+    "means": "list, enumerate"
+  },
+  "pars": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      73480
+    ],
+    "type": "action",
+    "means": "parse, read"
+  },
+  "eval": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      14504
+    ],
+    "type": "action",
+    "means": "analyze, evaluate, review"
+  },
+  "test": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      1985
+    ],
+    "type": "action",
+    "means": "test"
+  },
+  "valid": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      1930
+    ],
+    "type": "action",
+    "means": "validate, verify, check"
+  },
+  "optim": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      19680
+    ],
+    "type": "action",
+    "means": "optimize, improve"
+  },
+  "rol": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      1098
+    ],
+    "type": "domain",
+    "means": "role/persona"
+  },
+  "exp": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      4683
+    ],
+    "type": "domain",
+    "means": "expert"
+  },
+  "jur": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      87977
+    ],
+    "type": "domain",
+    "means": "legal/juridique"
+  },
+  "med": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      2106
+    ],
+    "type": "domain",
+    "means": "medical"
+  },
+  "fin": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      5589
+    ],
+    "type": "domain",
+    "means": "finance"
+  },
+  "edu": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      56201
+    ],
+    "type": "domain",
+    "means": "education"
+  },
+  "sci": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      54927
+    ],
+    "type": "domain",
+    "means": "science"
+  },
+  "dev": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      3667
+    ],
+    "type": "domain",
+    "means": "development/tech"
+  },
+  "tbl": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      18555
+    ],
+    "type": "fmt_value",
+    "means": "table"
+  },
+  "json": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      2285
+    ],
+    "type": "fmt_value",
+    "means": "JSON"
+  },
+  "md": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      2329
+    ],
+    "type": "fmt_value",
+    "means": "markdown"
+  },
+  "csv": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      18596
+    ],
+    "type": "fmt_value",
+    "means": "CSV"
+  },
+  "html": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      1580
+    ],
+    "type": "fmt_value",
+    "means": "HTML"
+  },
+  "bul": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      16501
+    ],
+    "type": "fmt_value",
+    "means": "bullet points"
+  },
+  "par": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      1768
+    ],
+    "type": "fmt_value",
+    "means": "paragraph"
+  },
+  "step": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      9710
+    ],
+    "type": "fmt_value",
+    "means": "step by step"
+  },
+  "rap": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      4714
+    ],
+    "type": "fmt_value",
+    "means": "report"
+  },
+  "nar": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      52757
+    ],
+    "type": "fmt_value",
+    "means": "narrative/story"
+  },
+  "kor": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      41817
+    ],
+    "type": "language",
+    "means": "한국어"
+  },
+  "eng": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      833
+    ],
+    "type": "language",
+    "means": "English"
+  },
+  "fra": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      43389
+    ],
+    "type": "language",
+    "means": "Français"
+  },
+  "esp": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      25632
+    ],
+    "type": "language",
+    "means": "Español"
+  },
+  "por": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      4406
+    ],
+    "type": "language",
+    "means": "Português"
+  },
+  "ita": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      6388
+    ],
+    "type": "language",
+    "means": "Italiano"
+  },
+  "rus": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      20962
+    ],
+    "type": "language",
+    "means": "Русский"
+  },
+  "ara": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      5169
+    ],
+    "type": "language",
+    "means": "العربية"
+  },
+  "hin": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      42657
+    ],
+    "type": "language",
+    "means": "हिन्दी"
+  },
+  "ton": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      783
+    ],
+    "type": "mod_type",
+    "means": "tone/register"
+  },
+  "lon": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      12490
+    ],
+    "type": "mod_type",
+    "means": "length"
+  },
+  "lang": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      5317
+    ],
+    "type": "mod_type",
+    "means": "target language"
+  },
+  "urg": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      5673
+    ],
+    "type": "mod_type",
+    "means": "urgency"
+  },
+  "cert": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      12525
+    ],
+    "type": "mod_type",
+    "means": "certainty level"
+  },
+  "pub": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      9780
+    ],
+    "type": "mod_type",
+    "means": "target audience"
+  },
+  "pro": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      782
+    ],
+    "type": "mod_value",
+    "means": "professional"
+  },
+  "inf": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      13885
+    ],
+    "type": "mod_value",
+    "means": "informal"
+  },
+  "det": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      19842
+    ],
+    "type": "mod_value",
+    "means": "detailed"
+  },
+  "form": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      630
+    ],
+    "type": "mod_value",
+    "means": "formal"
+  },
+  "tech": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      18261
+    ],
+    "type": "mod_value",
+    "means": "technical"
+  },
+  "ami": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      10830
+    ],
+    "type": "mod_value",
+    "means": "friendly"
+  },
+  "tri": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      23254
+    ],
+    "type": "numeric",
+    "means": "3"
+  },
+  "pent": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      46225
+    ],
+    "type": "numeric",
+    "means": "5"
+  },
+  "dek": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      77373
+    ],
+    "type": "numeric",
+    "means": "10"
+  },
+  "neg": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      29875
+    ],
+    "type": "structure",
+    "means": "negation"
+  },
+  "rez": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      23577
+    ],
+    "type": "structure",
+    "means": "result"
+  },
+  "prev": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      10084
+    ],
+    "type": "structure",
+    "means": "previous"
+  },
+  "akt": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      10114
+    ],
+    "type": "structure",
+    "means": "action/task"
+  },
+  "lim": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      4763
+    ],
+    "type": "structure",
+    "means": "limit/constraint"
+  },
+  "txt": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      8754
+    ],
+    "type": "target",
+    "means": "input text"
+  },
+  "dat": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      6036
+    ],
+    "type": "target",
+    "means": "data"
+  },
+  "usr": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      7208
+    ],
+    "type": "target",
+    "means": "user"
+  },
+  "doc": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      5349
+    ],
+    "type": "target",
+    "means": "document"
+  },
+  "ext": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      428
+    ],
+    "type": "action",
+    "means": "extract, pull, get, find",
+    "replaces": "ekstr"
+  },
+  "cls": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      18565
+    ],
+    "type": "action",
+    "means": "classify, categorize, tag",
+    "replaces": "klas"
+  },
+  "sum": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      1264
+    ],
+    "type": "action",
+    "means": "summarize, recap",
+    "replaces": "synth"
+  },
+  "conv": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      12296
+    ],
+    "type": "action",
+    "means": "convert, transform",
+    "replaces": "konv"
+  },
+  "rew": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      4361
+    ],
+    "type": "action",
+    "means": "rewrite, rephrase, refactor",
+    "replaces": "refor"
+  },
+  "trad": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      48126
+    ],
+    "type": "action",
+    "means": "translate",
+    "replaces": "morf"
+  },
+  "cmp": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      7441
+    ],
+    "type": "action",
+    "means": "compare, contrast",
+    "replaces": "komp"
+  },
+  "simp": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      21514
+    ],
+    "type": "action",
+    "means": "simplify",
+    "replaces": "simpl"
+  },
+  "short": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      8846
+    ],
+    "type": "mod_value",
+    "means": "short, brief",
+    "replaces": "brev"
+  },
+  "fun": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      12158
+    ],
+    "type": "mod_value",
+    "means": "humorous, funny",
+    "replaces": "humor"
+  },
+  "pol": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      10097
+    ],
+    "type": "mod_value",
+    "means": "polite",
+    "replaces": "poli"
+  },
+  "ask": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      1091
+    ],
+    "type": "structure",
+    "means": "question",
+    "replaces": "qer"
+  },
+  "cond": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      1321
+    ],
+    "type": "structure",
+    "means": "condition / if",
+    "replaces": "kond"
+  },
+  "tgt": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      86326
+    ],
+    "type": "target",
+    "means": "target (generic)",
+    "replaces": "cib"
+  },
+  "src": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      3632
+    ],
+    "type": "target",
+    "means": "source code",
+    "replaces": "kod"
+  },
+  "ger": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      1414
+    ],
+    "type": "language",
+    "means": "German / Deutsch",
+    "replaces": "deu"
+  }
+}
