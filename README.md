@@ -172,6 +172,7 @@ First benchmark (v0.1) showed **0.99x** — ULP wasn't compressing at all. The `
 ```
 ├── README.md                              ← You are here
 ├── docs/
+│   ├── ULP-Whitepaper-v2.0.pdf            ← Whitepaper (vision, état de l'art, benchmark)
 │   ├── ULP-Phase1.1-Analyse-Empirique.md  ← Corpus analysis (933K prompts)
 │   ├── ULP-Grammaire-v0.2.md              ← Grammar specification
 │   ├── ULP-Lexique-v0.2.md                ← Lexicon (78 morphemes)
