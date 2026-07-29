@@ -10,6 +10,10 @@ l'espace dans le token).
 v0.2.1 : ajout de 3 remplacements (`ita`→`it`, `ara`→`arb`, `dek`→`dec`)
 suite à la correction de la validation, qui ne testait que la forme isolée.
 
+v0.3 : `neg`→`not` (bijection stricte — le label `neg` de [pos|neg|neu] est
+un littéral) ; `zho`→`zh` et `jpn`→`ja` (la validation en contexte révèle
+que ces formes courtes passent, contrairement à `zhn`/`jap`).
+
 Prérequis : pip install tiktoken
 Usage : python ulp_revalidate.py
 """
@@ -54,6 +58,10 @@ replacements = [
     ("ita",   "it",    "language",  "Italian / Italiano"),
     ("ara",   "arb",   "language",  "Arabic / العربية"),
     ("dek",   "dec",   "numeric",   "10"),
+    # v0.3 — bijection stricte + langues retrouvées
+    ("neg",   "not",   "structure", "negation"),
+    ("zho",   "zh",    "language",  "Chinese / 中文"),
+    ("jpn",   "ja",    "language",  "Japanese / 日本語"),
 ]
 
 # Si le premier choix échoue, alternatives à tester
@@ -192,7 +200,7 @@ for mtype in ["action", "mod_type", "mod_value", "fmt_value", "target",
         print()
 
 # Sauvegarder le lexique consolidé
-with open("ulp-lexicon-v0.2.json", "w", encoding="utf-8") as f:
+with open("ulp-lexicon-v0.3.json", "w", encoding="utf-8") as f:
     json.dump(final_lexicon, f, ensure_ascii=False, indent=2)
 
-print(f"✓ Lexique sauvegardé dans ulp-lexicon-v0.2.json")
+print(f"✓ Lexique sauvegardé dans ulp-lexicon-v0.3.json")

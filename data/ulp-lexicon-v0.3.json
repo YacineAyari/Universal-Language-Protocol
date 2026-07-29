@@ -359,6 +359,30 @@
     "type": "language",
     "means": "한국어"
   },
+  "zh": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      24752
+    ],
+    "tiktoken_tokens_spaced": 1,
+    "tiktoken_ids_spaced": [
+      60848
+    ],
+    "type": "language",
+    "means": "Chinese / 中文"
+  },
+  "ja": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      5697
+    ],
+    "tiktoken_tokens_spaced": 1,
+    "tiktoken_ids_spaced": [
+      12203
+    ],
+    "type": "language",
+    "means": "Japanese / 日本語"
+  },
   "eng": {
     "tiktoken_tokens": 1,
     "tiktoken_ids": [
@@ -638,17 +662,18 @@
     "means": "10",
     "replaces": "dek"
   },
-  "neg": {
+  "not": {
     "tiktoken_tokens": 1,
     "tiktoken_ids": [
-      29875
+      1962
     ],
     "tiktoken_tokens_spaced": 1,
     "tiktoken_ids_spaced": [
-      4277
+      539
     ],
     "type": "structure",
-    "means": "negation"
+    "means": "negation",
+    "replaces": "neg"
   },
   "rez": {
     "tiktoken_tokens": 1,

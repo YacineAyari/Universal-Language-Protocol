@@ -1,4 +1,12 @@
-# ULP Lexique v0.2 — Spécification complète
+# ULP Lexique v0.3 — Spécification complète
+
+## Changements v0.2.1 → v0.3
+
+Trois changements pour restaurer la bijection stricte (1 morphème = 1 concept) et compléter les langues :
+
+1. **`neg` → `not`** (structure, négation). L'ancien `neg` entrait en collision de surface avec le label de sentiment `neg` utilisé dans les énumérations `[pos|neg|neu]`. Le renommage est neutre en tokens (`not` = 1 token seul et espacé). Règle clarifiée : le contenu entre crochets est un **espace de noms littéral** — `neg` dans `[pos|neg|neu]` est un label verbatim, jamais un morphème.
+2. **`cert` seul remplace `cert exp`**. L'exemple phare utilisait `exp` avec deux sens (« expert » et « expliciter ») dans la même expression, en contradiction avec la bijection. Convention v0.3 : `cert` seul signifie « expliciter le niveau de certitude / signaler l'incertitude ». `exp` ne signifie plus que « expert ». Bonus : 1 token économisé par prompt système.
+3. **`zh` (中文) et `ja` (日本語) ajoutés**. La validation en contexte (v0.2.1) a révélé que ces formes passent le test 1-token seul et espacé — contrairement à ce que la Phase 1.2 avait conclu avec `zho`/`jpn`/`zhn`/`jap`. Le lexique couvre désormais **12 langues** et passe à **80 morphèmes**.
 
 ## Changements v0.2 → v0.2.1
 
@@ -10,7 +18,7 @@ La validation initiale ne testait chaque morphème que sous sa forme isolée (`e
 | `ara` | `arb` | language | Code ISO 639-3 de l'arabe standard |
 | `dek` | `dec` | numeric | *déca*, cohérent avec `tri`/`pent` |
 
-La règle de validation devient : **1 token seul ET 1 token précédé d'un espace**. Les 78 morphèmes du lexique passent désormais les deux tests (voir `data/ulp-lexicon-v0.2.json`, champs `tiktoken_ids` et `tiktoken_ids_spaced`).
+La règle de validation devient : **1 token seul ET 1 token précédé d'un espace**. Tous les morphèmes du lexique passent les deux tests (voir `data/ulp-lexicon-v0.3.json`, champs `tiktoken_ids` et `tiktoken_ids_spaced`).
 
 ## Changements v0.1 → v0.2
 
@@ -19,7 +27,7 @@ La règle de validation devient : **1 token seul ET 1 token précédé d'un espa
 - **Littéral en anglais** : `[excuses retard]` → `[apology delay]`
 - **Chiffres directs** : `lon tri nod` ou `lon 3 nod` — les deux sont valides
 
-Le lexique reste à **78 morphèmes**, tous à **1 token BPE** (tiktoken cl100k_base), seuls comme précédés d'un espace. Les token IDs listés ci-dessous sont ceux de la forme isolée.
+Le lexique compte **80 morphèmes** (depuis v0.3), tous à **1 token BPE** (tiktoken cl100k_base), seuls comme précédés d'un espace. Les token IDs listés ci-dessous sont ceux de la forme isolée.
 
 ---
 
@@ -105,7 +113,7 @@ Qualifient le contexte thématique. Suivent `exp` pour les personas.
 
 ---
 
-## 4. Langues (10 morphèmes)
+## 4. Langues (12 morphèmes)
 
 | Morphème | Token ID | Langue | Exemple v0.2 |
 |---|---|---|---|
@@ -119,8 +127,10 @@ Qualifient le contexte thématique. Suivent `exp` pour les personas.
 | `arb` | 76370 | Arabe | `lang arb` |
 | `hin` | 42657 | Hindi | `lang hin` |
 | `kor` | 41817 | Coréen | `trad kor txt` |
+| `zh` | 24752 | Chinois | `trad zh txt` |
+| `ja` | 5697 | Japonais | `trad ja txt` |
 
-**Manquantes** : chinois, japonais (pas d'alternative 1-token trouvée). Prévues pour v1.0 avec tokenizer dédié.
+**Note v0.3** : le chinois et le japonais, absents depuis la Phase 1.2 (`zho`/`jpn` échouaient), sont couverts par `zh` et `ja` — découverts lors du passage à la validation en contexte, ils font 1 token seuls comme espacés.
 
 ---
 
@@ -132,7 +142,7 @@ Qualifient le contexte thématique. Suivent `exp` pour les personas.
 | `lon` | 12490 | Longueur | `lon 3 nod`, `lon par`, `lon [500w]` |
 | `lang` | 5317 | Langue cible | `lang fra` ou `fra` directement après `trad` |
 | `urg` | 5673 | Urgence | `urg [hi]` |
-| `cert` | 12525 | Certitude | `cert exp` (expliciter l'incertitude) |
+| `cert` | 12525 | Certitude | `cert` seul = expliciter le niveau de certitude (v0.3) |
 | `pub` | 9780 | Public cible | `pub [child 5]`, `pub [beginner]` |
 
 **Note v0.2** : les types peuvent souvent être omis quand le contexte est clair. `pro` seul est compris comme ton professionnel. `short` seul comme longueur courte. Le type explicite (`ton pro`, `lon short`) reste valide pour la clarté.
@@ -172,8 +182,8 @@ Qualifient le contexte thématique. Suivent `exp` pour les personas.
 | Morphème | Token ID | Signification | Exemple v0.2 |
 |---|---|---|---|
 | `ask` | 1091 | Question | `ask [quantum computing]` |
-| `cond` | 1321 | Condition | `cond neg gen rap [why]` |
-| `neg` | 29875 | Négation | `neg jargon`, `neg [diagnosis]` |
+| `cond` | 1321 | Condition | `cond [neg] gen rap [why]` |
+| `not` | 1962 | Négation | `not jargon`, `not [diagnosis]` |
 | `rez` | 23577 | Résultat | Référence au résultat d'une étape |
 | `prev` | 10084 | Précédent | Implicite après `;` |
 | `akt` | 10114 | Action / tâche | `akt [safety]`, `akt [perf]` |
@@ -196,7 +206,7 @@ Qualifient le contexte thématique. Suivent `exp` pour les personas.
 
 ---
 
-## 10. Tableau récapitulatif (78 morphèmes)
+## 10. Tableau récapitulatif (80 morphèmes)
 
 | # | Morphème | ID | Type | Signification |
 |---|---|---|---|---|
@@ -247,37 +257,39 @@ Qualifient le contexte thématique. Suivent `exp` pour les personas.
 | 45 | `arb` | 76370 | language | العربية |
 | 46 | `hin` | 42657 | language | हिन्दी |
 | 47 | `kor` | 41817 | language | 한국어 |
-| 48 | `ton` | 783 | mod_type | tone/register |
-| 49 | `lon` | 12490 | mod_type | length |
-| 50 | `lang` | 5317 | mod_type | target language |
-| 51 | `urg` | 5673 | mod_type | urgency |
-| 52 | `cert` | 12525 | mod_type | certainty level |
-| 53 | `pub` | 9780 | mod_type | target audience |
-| 54 | `pro` | 782 | mod_value | professional |
-| 55 | `inf` | 13885 | mod_value | informal |
-| 56 | `form` | 630 | mod_value | formal |
-| 57 | `tech` | 18261 | mod_value | technical |
-| 58 | `ami` | 10830 | mod_value | friendly |
-| 59 | `fun` | 12158 | mod_value | humorous/funny |
-| 60 | `pol` | 10097 | mod_value | polite |
-| 61 | `det` | 19842 | mod_value | detailed |
-| 62 | `short` | 8846 | mod_value | short/brief |
-| 63 | `tri` | 23254 | numeric | 3 |
-| 64 | `pent` | 46225 | numeric | 5 |
-| 65 | `dec` | 8332 | numeric | 10 |
-| 66 | `ask` | 1091 | structure | question |
-| 67 | `cond` | 1321 | structure | condition/if |
-| 68 | `neg` | 29875 | structure | negation |
-| 69 | `rez` | 23577 | structure | result |
-| 70 | `prev` | 10084 | structure | previous |
-| 71 | `akt` | 10114 | structure | action/task |
-| 72 | `lim` | 4763 | structure | limit/constraint |
-| 73 | `tgt` | 86326 | target | target (generic) |
-| 74 | `txt` | 8754 | target | input text |
-| 75 | `dat` | 6036 | target | data |
-| 76 | `doc` | 5349 | target | document |
-| 77 | `src` | 3632 | target | source code |
-| 78 | `usr` | 7208 | target | user |
+| 48 | `zh` | 24752 | language | 中文 |
+| 49 | `ja` | 5697 | language | 日本語 |
+| 50 | `ton` | 783 | mod_type | tone/register |
+| 51 | `lon` | 12490 | mod_type | length |
+| 52 | `lang` | 5317 | mod_type | target language |
+| 53 | `urg` | 5673 | mod_type | urgency |
+| 54 | `cert` | 12525 | mod_type | certainty level |
+| 55 | `pub` | 9780 | mod_type | target audience |
+| 56 | `pro` | 782 | mod_value | professional |
+| 57 | `inf` | 13885 | mod_value | informal |
+| 58 | `form` | 630 | mod_value | formal |
+| 59 | `tech` | 18261 | mod_value | technical |
+| 60 | `ami` | 10830 | mod_value | friendly |
+| 61 | `fun` | 12158 | mod_value | humorous/funny |
+| 62 | `pol` | 10097 | mod_value | polite |
+| 63 | `det` | 19842 | mod_value | detailed |
+| 64 | `short` | 8846 | mod_value | short/brief |
+| 65 | `tri` | 23254 | numeric | 3 |
+| 66 | `pent` | 46225 | numeric | 5 |
+| 67 | `dec` | 8332 | numeric | 10 |
+| 68 | `ask` | 1091 | structure | question |
+| 69 | `cond` | 1321 | structure | condition/if |
+| 70 | `not` | 1962 | structure | negation |
+| 71 | `rez` | 23577 | structure | result |
+| 72 | `prev` | 10084 | structure | previous |
+| 73 | `akt` | 10114 | structure | action/task |
+| 74 | `lim` | 4763 | structure | limit/constraint |
+| 75 | `tgt` | 86326 | target | target (generic) |
+| 76 | `txt` | 8754 | target | input text |
+| 77 | `dat` | 6036 | target | data |
+| 78 | `doc` | 5349 | target | document |
+| 79 | `src` | 3632 | target | source code |
+| 80 | `usr` | 7208 | target | user |
 
 ---
 
@@ -288,3 +300,4 @@ Qualifient le contexte thématique. Suivent `exp` pour les personas.
 | v0.1 | Avril 2026 | 78 | Version initiale. Séparateur `·`. Ratio 0.99x. |
 | v0.2 | Avril 2026 | 78 | Espace remplace `·`, `tgt` supprimé, littéral EN, chiffres directs. Ratio **1.50x**. |
 | v0.2.1 | Juillet 2026 | 78 | Validation en contexte (`" morph"` = 1 token). `ita`→`it`, `ara`→`arb`, `dek`→`dec`. |
+| v0.3 | Juillet 2026 | 80 | Bijection stricte : `neg`→`not`, `cert` seul remplace `cert exp`. Ajout `zh`/`ja` (12 langues). |

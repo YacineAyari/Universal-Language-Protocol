@@ -278,6 +278,8 @@ if fail_list:
         "ita":   ["it", "ital"],
         "ara":   ["arb", "ar", "arc"],
         "dek":   ["dec", "ten", "dez"],
+        "zho":   ["zh", "chi"],
+        "jpn":   ["ja", "jp"],
     }
 
     for morph in fail_list:
