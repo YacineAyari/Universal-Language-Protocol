@@ -43,7 +43,7 @@ Exemples :
 | `gen txt` | Génère du texte | ACTION + CIBLE |
 | `gen txt pro` | Génère du texte, ton professionnel | ACTION + CIBLE + MODIF |
 | `gen txt pro short` | Génère du texte, ton pro, court | ACTION + CIBLE + 2 MODIFS |
-| `gen txt pro short not jargon` | …sans jargon | ACTION + CIBLE + MODIFS + CONTRAINTE |
+| `gen txt pro short not [jargon]` | …sans jargon | ACTION + CIBLE + MODIFS + CONTRAINTE |
 
 ### 1.2 Ordre des éléments
 
@@ -210,11 +210,13 @@ cond rank<0.5 gen [suggestions]  → si le score < 0.5, générer des suggestion
 Le morphème `not` (v0.3, remplace `neg`) s'attache à n'importe quel concept pour l'inverser. Il se place dans la zone des contraintes (fin d'expression) :
 
 ```
-not jargon                     → pas de jargon
+not [jargon]                   → pas de jargon
 not [diagnosis]                → ne pas diagnostiquer
 not simp                       → ne pas simplifier
 not def                        → ne pas donner de réponse définitive
 ```
+
+`not` s'applique à un morphème du lexique (`not simp`, `not def`) ou à un littéral entre crochets (`not [jargon]` — *jargon* fait 2 tokens BPE et ne peut donc pas être un morphème).
 
 ### 6.3 Questions (`ask`)
 

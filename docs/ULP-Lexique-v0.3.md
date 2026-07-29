@@ -6,7 +6,10 @@ Trois changements pour restaurer la bijection stricte (1 morphème = 1 concept) 
 
 1. **`neg` → `not`** (structure, négation). L'ancien `neg` entrait en collision de surface avec le label de sentiment `neg` utilisé dans les énumérations `[pos|neg|neu]`. Le renommage est neutre en tokens (`not` = 1 token seul et espacé). Règle clarifiée : le contenu entre crochets est un **espace de noms littéral** — `neg` dans `[pos|neg|neu]` est un label verbatim, jamais un morphème.
 2. **`cert` seul remplace `cert exp`**. L'exemple phare utilisait `exp` avec deux sens (« expert » et « expliciter ») dans la même expression, en contradiction avec la bijection. Convention v0.3 : `cert` seul signifie « expliciter le niveau de certitude / signaler l'incertitude ». `exp` ne signifie plus que « expert ». Bonus : 1 token économisé par prompt système.
-3. **`zh` (中文) et `ja` (日本語) ajoutés**. La validation en contexte (v0.2.1) a révélé que ces formes passent le test 1-token seul et espacé — contrairement à ce que la Phase 1.2 avait conclu avec `zho`/`jpn`/`zhn`/`jap`. Le lexique couvre désormais **12 langues** et passe à **80 morphèmes**.
+3. **`zh` (中文) et `ja` (日本語) ajoutés**. La validation en contexte (v0.2.1) a révélé que ces formes passent le test 1-token seul et espacé — contrairement à ce que la Phase 1.2 avait conclu avec `zho`/`jpn`/`zhn`/`jap`. Le lexique couvre désormais **12 langues**.
+4. **Morphèmes du benchmark formalisés**. Le benchmark utilisait 4 morphèmes nus jamais définis dans le lexique : `nod` (point/item, unité de comptage), `emo` (émotion/sentiment), `email` (type de document), `def` (définitif). Tous passent la validation 1-token double forme et sont désormais officiels. `jargon`, utilisé dans les exemples de la grammaire, **échoue** (2 tokens) : conformément à la règle des crochets, il s'écrit en littéral `not [jargon]`.
+
+Le lexique passe de 78 à **84 morphèmes**.
 
 ## Changements v0.2 → v0.2.1
 
@@ -27,7 +30,7 @@ La règle de validation devient : **1 token seul ET 1 token précédé d'un espa
 - **Littéral en anglais** : `[excuses retard]` → `[apology delay]`
 - **Chiffres directs** : `lon tri nod` ou `lon 3 nod` — les deux sont valides
 
-Le lexique compte **80 morphèmes** (depuis v0.3), tous à **1 token BPE** (tiktoken cl100k_base), seuls comme précédés d'un espace. Les token IDs listés ci-dessous sont ceux de la forme isolée.
+Le lexique compte **84 morphèmes** (depuis v0.3), tous à **1 token BPE** (tiktoken cl100k_base), seuls comme précédés d'un espace. Les token IDs listés ci-dessous sont ceux de la forme isolée.
 
 ---
 
@@ -79,7 +82,7 @@ cmp [TCP|UDP]                  → comparer TCP et UDP
 
 ---
 
-## 2. Domaines (8 morphèmes)
+## 2. Domaines (9 morphèmes)
 
 Qualifient le contexte thématique. Suivent `exp` pour les personas.
 
@@ -93,10 +96,11 @@ Qualifient le contexte thématique. Suivent `exp` pour les personas.
 | `edu` | 56201 | Éducation | `imag exp edu [maths]` |
 | `sci` | 54927 | Science | `gen nar sci` |
 | `dev` | 3667 | Développement / tech | `imag exp dev` |
+| `emo` | 6868 | Émotion / sentiment | `eval emo txt cls [pos\|neg\|neu]` |
 
 ---
 
-## 3. Formats de sortie (10 morphèmes)
+## 3. Formats de sortie (12 morphèmes)
 
 | Morphème | Token ID | Signification | Exemple v0.2 |
 |---|---|---|---|
@@ -110,6 +114,8 @@ Qualifient le contexte thématique. Suivent `exp` pour les personas.
 | `step` | 9710 | Étape par étape | `fmt step` |
 | `rap` | 4714 | Rapport | `gen rap`, `fmt rap` |
 | `nar` | 52757 | Narration / histoire | `gen nar`, `gen nar sci` |
+| `email` | 2386 | Email (type de document) | `gen email pro` |
+| `nod` | 35666 | Point / item (unité de comptage) | `lon 3 nod`, `sum txt lon 5 nod` |
 
 ---
 
@@ -149,7 +155,7 @@ Qualifient le contexte thématique. Suivent `exp` pour les personas.
 
 ---
 
-## 6. Valeurs de modificateurs (9 morphèmes)
+## 6. Valeurs de modificateurs (10 morphèmes)
 
 | Morphème | Token ID | Signification | Usage v0.2 |
 |---|---|---|---|
@@ -162,6 +168,7 @@ Qualifient le contexte thématique. Suivent `exp` pour les personas.
 | `pol` | 10097 | Poli | `gen email pol` |
 | `det` | 19842 | Détaillé | `sum doc det` |
 | `short` | 8846 | Court / bref | `gen rap short` |
+| `def` | 755 | Définitif | `not def` (pas de réponse définitive) |
 
 ---
 
@@ -206,23 +213,23 @@ Qualifient le contexte thématique. Suivent `exp` pour les personas.
 
 ---
 
-## 10. Tableau récapitulatif (80 morphèmes)
+## 10. Tableau récapitulatif (84 morphèmes)
 
 | # | Morphème | ID | Type | Signification |
 |---|---|---|---|---|
 | 1 | `gen` | 4469 | action | write, generate, create |
-| 2 | `ext` | 428 | action | extract, pull, get, find |
-| 3 | `impl` | 6517 | action | implement, build, code |
-| 4 | `imag` | 29116 | action | imagine, act as, roleplay |
-| 5 | `rank` | 13430 | action | rate, rank, score |
-| 6 | `fmt` | 12784 | action | format, structure |
-| 7 | `eval` | 14504 | action | analyze, evaluate, review |
-| 8 | `list` | 1638 | action | list, enumerate |
-| 9 | `cls` | 18565 | action | classify, categorize, tag |
-| 10 | `pars` | 73480 | action | parse, read |
-| 11 | `test` | 1985 | action | test |
-| 12 | `valid` | 1930 | action | validate, verify, check |
-| 13 | `optim` | 19680 | action | optimize, improve |
+| 2 | `impl` | 6517 | action | implement, build, code |
+| 3 | `imag` | 29116 | action | imagine, act as, roleplay |
+| 4 | `rank` | 13430 | action | rate, rank, score |
+| 5 | `fmt` | 12784 | action | format, structure |
+| 6 | `list` | 1638 | action | list, enumerate |
+| 7 | `pars` | 73480 | action | parse, read |
+| 8 | `eval` | 14504 | action | analyze, evaluate, review |
+| 9 | `test` | 1985 | action | test |
+| 10 | `valid` | 1930 | action | validate, verify, check |
+| 11 | `optim` | 19680 | action | optimize, improve |
+| 12 | `ext` | 428 | action | extract, pull, get, find |
+| 13 | `cls` | 18565 | action | classify, categorize, tag |
 | 14 | `sum` | 1264 | action | summarize, recap |
 | 15 | `conv` | 12296 | action | convert, transform |
 | 16 | `rew` | 4361 | action | rewrite, rephrase, refactor |
@@ -237,59 +244,63 @@ Qualifient le contexte thématique. Suivent `exp` pour les personas.
 | 25 | `edu` | 56201 | domain | education |
 | 26 | `sci` | 54927 | domain | science |
 | 27 | `dev` | 3667 | domain | development/tech |
-| 28 | `tbl` | 18555 | fmt_value | table |
-| 29 | `json` | 2285 | fmt_value | JSON |
-| 30 | `md` | 2329 | fmt_value | markdown |
-| 31 | `csv` | 18596 | fmt_value | CSV |
-| 32 | `html` | 1580 | fmt_value | HTML |
-| 33 | `bul` | 16501 | fmt_value | bullet points |
-| 34 | `par` | 1768 | fmt_value | paragraph |
-| 35 | `step` | 9710 | fmt_value | step by step |
-| 36 | `rap` | 4714 | fmt_value | report |
-| 37 | `nar` | 52757 | fmt_value | narrative/story |
-| 38 | `eng` | 833 | language | English |
-| 39 | `fra` | 43389 | language | Français |
-| 40 | `esp` | 25632 | language | Español |
-| 41 | `ger` | 1414 | language | Deutsch |
-| 42 | `it` | 275 | language | Italiano |
-| 43 | `por` | 4406 | language | Português |
-| 44 | `rus` | 20962 | language | Русский |
-| 45 | `arb` | 76370 | language | العربية |
-| 46 | `hin` | 42657 | language | हिन्दी |
-| 47 | `kor` | 41817 | language | 한국어 |
-| 48 | `zh` | 24752 | language | 中文 |
-| 49 | `ja` | 5697 | language | 日本語 |
-| 50 | `ton` | 783 | mod_type | tone/register |
-| 51 | `lon` | 12490 | mod_type | length |
-| 52 | `lang` | 5317 | mod_type | target language |
-| 53 | `urg` | 5673 | mod_type | urgency |
-| 54 | `cert` | 12525 | mod_type | certainty level |
-| 55 | `pub` | 9780 | mod_type | target audience |
-| 56 | `pro` | 782 | mod_value | professional |
-| 57 | `inf` | 13885 | mod_value | informal |
-| 58 | `form` | 630 | mod_value | formal |
-| 59 | `tech` | 18261 | mod_value | technical |
-| 60 | `ami` | 10830 | mod_value | friendly |
-| 61 | `fun` | 12158 | mod_value | humorous/funny |
-| 62 | `pol` | 10097 | mod_value | polite |
-| 63 | `det` | 19842 | mod_value | detailed |
-| 64 | `short` | 8846 | mod_value | short/brief |
-| 65 | `tri` | 23254 | numeric | 3 |
-| 66 | `pent` | 46225 | numeric | 5 |
-| 67 | `dec` | 8332 | numeric | 10 |
-| 68 | `ask` | 1091 | structure | question |
-| 69 | `cond` | 1321 | structure | condition/if |
-| 70 | `not` | 1962 | structure | negation |
-| 71 | `rez` | 23577 | structure | result |
-| 72 | `prev` | 10084 | structure | previous |
-| 73 | `akt` | 10114 | structure | action/task |
-| 74 | `lim` | 4763 | structure | limit/constraint |
-| 75 | `tgt` | 86326 | target | target (generic) |
-| 76 | `txt` | 8754 | target | input text |
-| 77 | `dat` | 6036 | target | data |
-| 78 | `doc` | 5349 | target | document |
-| 79 | `src` | 3632 | target | source code |
-| 80 | `usr` | 7208 | target | user |
+| 28 | `emo` | 6868 | domain | emotion, sentiment |
+| 29 | `tbl` | 18555 | fmt_value | table |
+| 30 | `json` | 2285 | fmt_value | JSON |
+| 31 | `md` | 2329 | fmt_value | markdown |
+| 32 | `csv` | 18596 | fmt_value | CSV |
+| 33 | `html` | 1580 | fmt_value | HTML |
+| 34 | `bul` | 16501 | fmt_value | bullet points |
+| 35 | `par` | 1768 | fmt_value | paragraph |
+| 36 | `step` | 9710 | fmt_value | step by step |
+| 37 | `rap` | 4714 | fmt_value | report |
+| 38 | `nar` | 52757 | fmt_value | narrative/story |
+| 39 | `email` | 2386 | fmt_value | email (document type) |
+| 40 | `nod` | 35666 | fmt_value | point, item, node (count unit) |
+| 41 | `kor` | 41817 | language | 한국어 |
+| 42 | `zh` | 24752 | language | Chinese / 中文 |
+| 43 | `ja` | 5697 | language | Japanese / 日本語 |
+| 44 | `eng` | 833 | language | English |
+| 45 | `fra` | 43389 | language | Français |
+| 46 | `esp` | 25632 | language | Español |
+| 47 | `por` | 4406 | language | Português |
+| 48 | `it` | 275 | language | Italiano |
+| 49 | `rus` | 20962 | language | Русский |
+| 50 | `arb` | 76370 | language | العربية |
+| 51 | `hin` | 42657 | language | हिन्दी |
+| 52 | `ger` | 1414 | language | German / Deutsch |
+| 53 | `ton` | 783 | mod_type | tone/register |
+| 54 | `lon` | 12490 | mod_type | length |
+| 55 | `lang` | 5317 | mod_type | target language |
+| 56 | `urg` | 5673 | mod_type | urgency |
+| 57 | `cert` | 12525 | mod_type | certainty level |
+| 58 | `pub` | 9780 | mod_type | target audience |
+| 59 | `pro` | 782 | mod_value | professional |
+| 60 | `inf` | 13885 | mod_value | informal |
+| 61 | `det` | 19842 | mod_value | detailed |
+| 62 | `form` | 630 | mod_value | formal |
+| 63 | `tech` | 18261 | mod_value | technical |
+| 64 | `ami` | 10830 | mod_value | friendly |
+| 65 | `short` | 8846 | mod_value | short, brief |
+| 66 | `fun` | 12158 | mod_value | humorous, funny |
+| 67 | `pol` | 10097 | mod_value | polite |
+| 68 | `def` | 755 | mod_value | definitive |
+| 69 | `tri` | 23254 | numeric | 3 |
+| 70 | `pent` | 46225 | numeric | 5 |
+| 71 | `dec` | 8332 | numeric | 10 |
+| 72 | `not` | 1962 | structure | negation |
+| 73 | `rez` | 23577 | structure | result |
+| 74 | `prev` | 10084 | structure | previous |
+| 75 | `akt` | 10114 | structure | action/task |
+| 76 | `lim` | 4763 | structure | limit/constraint |
+| 77 | `ask` | 1091 | structure | question |
+| 78 | `cond` | 1321 | structure | condition / if |
+| 79 | `txt` | 8754 | target | input text |
+| 80 | `dat` | 6036 | target | data |
+| 81 | `usr` | 7208 | target | user |
+| 82 | `doc` | 5349 | target | document |
+| 83 | `tgt` | 86326 | target | target (generic) |
+| 84 | `src` | 3632 | target | source code |
 
 ---
 
@@ -300,4 +311,4 @@ Qualifient le contexte thématique. Suivent `exp` pour les personas.
 | v0.1 | Avril 2026 | 78 | Version initiale. Séparateur `·`. Ratio 0.99x. |
 | v0.2 | Avril 2026 | 78 | Espace remplace `·`, `tgt` supprimé, littéral EN, chiffres directs. Ratio **1.50x**. |
 | v0.2.1 | Juillet 2026 | 78 | Validation en contexte (`" morph"` = 1 token). `ita`→`it`, `ara`→`arb`, `dek`→`dec`. |
-| v0.3 | Juillet 2026 | 80 | Bijection stricte : `neg`→`not`, `cert` seul remplace `cert exp`. Ajout `zh`/`ja` (12 langues). |
+| v0.3 | Juillet 2026 | 84 | Bijection stricte : `neg`→`not`, `cert` seul remplace `cert exp`. Ajout `zh`/`ja` (12 langues) et formalisation de `nod`/`emo`/`email`/`def`. |

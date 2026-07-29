@@ -227,6 +227,18 @@
     "type": "domain",
     "means": "development/tech"
   },
+  "emo": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      6868
+    ],
+    "tiktoken_tokens_spaced": 1,
+    "tiktoken_ids_spaced": [
+      94197
+    ],
+    "type": "domain",
+    "means": "emotion, sentiment"
+  },
   "tbl": {
     "tiktoken_tokens": 1,
     "tiktoken_ids": [
@@ -346,6 +358,30 @@
     ],
     "type": "fmt_value",
     "means": "narrative/story"
+  },
+  "email": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      2386
+    ],
+    "tiktoken_tokens_spaced": 1,
+    "tiktoken_ids_spaced": [
+      2613
+    ],
+    "type": "fmt_value",
+    "means": "email (document type)"
+  },
+  "nod": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      35666
+    ],
+    "tiktoken_tokens_spaced": 1,
+    "tiktoken_ids_spaced": [
+      16387
+    ],
+    "type": "fmt_value",
+    "means": "point, item, node (count unit)"
   },
   "kor": {
     "tiktoken_tokens": 1,
@@ -913,6 +949,18 @@
     "type": "mod_value",
     "means": "polite",
     "replaces": "poli"
+  },
+  "def": {
+    "tiktoken_tokens": 1,
+    "tiktoken_ids": [
+      755
+    ],
+    "tiktoken_tokens_spaced": 1,
+    "tiktoken_ids_spaced": [
+      711
+    ],
+    "type": "mod_value",
+    "means": "definitive"
   },
   "ask": {
     "tiktoken_tokens": 1,

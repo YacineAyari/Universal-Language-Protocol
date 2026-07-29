@@ -468,7 +468,7 @@ output = {
         "Literal content in English inside [ ]",
         "Direct numbers instead of tri/pent/dec when cheaper",
         "Lexicon fix: ita->it, ara->arb, dek->dec (1 token with leading space)",
-        "Strict bijection: neg->not, cert alone replaces cert exp; zh/ja added (80 morphemes)"
+        "Strict bijection: neg->not, cert alone replaces cert exp; zh/ja added (lexicon v0.3)"
     ],
     "pairs_count": len(results),
     "total_tokens_natural": total_nat,
