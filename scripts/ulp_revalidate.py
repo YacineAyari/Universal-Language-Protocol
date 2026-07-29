@@ -1,7 +1,14 @@
 """
-ULP Phase 1.2 — Re-validation des 19 morphèmes remplacés
-=========================================================
+ULP Phase 1.2 — Re-validation des morphèmes remplacés
+======================================================
 Teste les alternatives proposées contre tiktoken cl100k_base.
+
+Un morphème est valide s'il fait 1 token seul ET précédé d'un espace
+(sa forme réelle en position 2+ d'une expression ULP — BPE fusionne
+l'espace dans le token).
+
+v0.2.1 : ajout de 3 remplacements (`ita`→`it`, `ara`→`arb`, `dek`→`dec`)
+suite à la correction de la validation, qui ne testait que la forme isolée.
 
 Prérequis : pip install tiktoken
 Usage : python ulp_revalidate.py
@@ -43,6 +50,10 @@ replacements = [
     ("deu",   "ger",   "language",  "German / Deutsch"),
     ("zho",   "zhn",   "language",  "Chinese / 中文"),
     ("jpn",   "jap",   "language",  "Japanese / 日本語"),
+    # v0.2.1 — échouaient en contexte (2 tokens précédés d'un espace)
+    ("ita",   "it",    "language",  "Italian / Italiano"),
+    ("ara",   "arb",   "language",  "Arabic / العربية"),
+    ("dek",   "dec",   "numeric",   "10"),
 ]
 
 # Si le premier choix échoue, alternatives à tester
@@ -80,39 +91,44 @@ all_pass = True
 
 for old, new, mtype, meaning in replacements:
     tokens = enc.encode(new)
+    tokens_spaced = enc.encode(" " + new)
     tk_count = len(tokens)
-    passed = tk_count == 1
-    
+    tk_count_spaced = len(tokens_spaced)
+    passed = tk_count == 1 and tk_count_spaced == 1
+
     status = "✓" if passed else "✗"
     if not passed:
         all_pass = False
-    
-    print(f"  {status} {old:8s} → {new:8s} │ {tk_count} token(s) │ ids: {str(tokens):20s} │ {meaning}")
-    
+
+    print(f"  {status} {old:8s} → {new:8s} │ seul: {tk_count} tk, espacé: {tk_count_spaced} tk │ ids: {str(tokens):20s} │ {meaning}")
+
     results[new] = {
         "replaces": old,
         "type": mtype,
         "means": meaning,
         "tiktoken_tokens": tk_count,
         "tiktoken_ids": tokens,
+        "tiktoken_tokens_spaced": tk_count_spaced,
+        "tiktoken_ids_spaced": tokens_spaced,
         "passed": passed,
     }
-    
+
     # Si échec, tester les fallbacks
     if not passed:
         print(f"         ↳ Fallbacks :")
         for fb in fallbacks.get(new, []):
             fb_tokens = enc.encode(fb)
-            fb_count = len(fb_tokens)
+            fb_spaced = enc.encode(" " + fb)
+            fb_count = max(len(fb_tokens), len(fb_spaced))
             fb_status = "✓" if fb_count == 1 else "✗"
-            print(f"           {fb_status} {fb:8s} │ {fb_count} token(s) │ ids: {fb_tokens}")
+            print(f"           {fb_status} {fb:8s} │ seul: {len(fb_tokens)} tk, espacé: {len(fb_spaced)} tk │ ids: {fb_tokens}")
 
 print()
 print("─" * 70)
 
 if all_pass:
-    print("★ TOUS les remplacements passent la contrainte 1 token !")
-    print("  Le lexique v0.1 peut être formalisé avec ces morphèmes.")
+    print("★ TOUS les remplacements passent la contrainte 1 token (seul et espacé) !")
+    print("  Le lexique peut être formalisé avec ces morphèmes.")
 else:
     fails = [new for new, r in results.items() if not r["passed"]]
     print(f"⚠ {len(fails)} remplacement(s) échouent encore : {', '.join(fails)}")
@@ -127,7 +143,7 @@ print(f"\n✓ Résultats sauvegardés dans ulp-revalidation.json")
 # Générer le lexique final consolidé si tout passe
 print()
 print("=" * 70)
-print("LEXIQUE CONSOLIDÉ (à copier dans le lexique v0.1 si tout passe)")
+print("LEXIQUE CONSOLIDÉ (à copier dans le lexique si tout passe)")
 print("=" * 70)
 
 # Charger les résultats de la validation précédente si disponible
@@ -176,7 +192,7 @@ for mtype in ["action", "mod_type", "mod_value", "fmt_value", "target",
         print()
 
 # Sauvegarder le lexique consolidé
-with open("ulp-lexicon-v0.1.json", "w", encoding="utf-8") as f:
+with open("ulp-lexicon-v0.2.json", "w", encoding="utf-8") as f:
     json.dump(final_lexicon, f, ensure_ascii=False, indent=2)
 
-print(f"✓ Lexique v0.1 sauvegardé dans ulp-lexicon-v0.1.json")
+print(f"✓ Lexique sauvegardé dans ulp-lexicon-v0.2.json")

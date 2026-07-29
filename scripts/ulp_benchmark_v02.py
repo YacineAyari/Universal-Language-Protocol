@@ -7,6 +7,9 @@ Applique les 4 optimisations v0.2 sur toutes les 110 paires :
   3. Littéral en anglais dans [ ]
   4. Chiffres directs quand plus efficace
 
+v0.2.1 : lexique corrigé — `ita`→`it`, `ara`→`arb`, `dek`→`dec`
+(les anciens morphèmes coûtaient 2 tokens précédés d'un espace).
+
 Prérequis : pip install tiktoken
 Usage : python ulp_benchmark_v02.py
 Sortie : ulp-benchmark-v02.json
@@ -74,7 +77,7 @@ pairs = [
      "ulp": "trad fra eng doc tech neg simp"},
     {"id": "trad-06", "cat": "translation", "lang": "en",
      "natural": "Can you translate this to Italian and keep it concise?",
-     "ulp": "trad ita txt short"},
+     "ulp": "trad it txt short"},
     {"id": "trad-07", "cat": "translation", "lang": "es",
      "natural": "Traduce este párrafo al inglés manteniendo el tono formal",
      "ulp": "trad eng txt form"},
@@ -453,12 +456,13 @@ print(f"  ULP meilleur: {better} │ Égal: {equal} │ ULP pire: {worse}")
 # Sauvegarder
 output = {
     "tokenizer": "cl100k_base (tiktoken)",
-    "version": "v0.2",
+    "version": "v0.2.1",
     "optimizations": [
         "Space instead of · for type+value composition",
         "Removed tgt· prefix (txt/doc/src/dat standalone)",
         "Literal content in English inside [ ]",
-        "Direct numbers instead of tri/pent/dek when cheaper"
+        "Direct numbers instead of tri/pent/dec when cheaper",
+        "Lexicon fix: ita->it, ara->arb, dek->dec (1 token with leading space)"
     ],
     "pairs_count": len(results),
     "total_tokens_natural": total_nat,

@@ -4,6 +4,14 @@ ULP Phase 1.2 — Validation des morphèmes candidats contre les tokenizers rée
 Ce script teste chaque morphème candidat contre tiktoken (GPT-4) et
 optionnellement le tokenizer de Llama 3.
 
+Un morphème est valide s'il fait 1 token dans les DEUX positions où il
+apparaît dans une expression ULP réelle :
+  - seul / en début d'expression :  encode("morph")
+  - après un autre morphème :       encode(" morph")   ← l'espace est fusionné
+                                                          dans le token par BPE
+La v0.2.1 corrige la validation initiale qui ne testait que la forme isolée
+(`ita`, `ara`, `dek` passaient isolés mais coûtaient 2 tokens en contexte).
+
 Prérequis :
     pip install tiktoken
     # Optionnel pour Llama :
@@ -189,45 +197,55 @@ print(f"{'─'*70}\n")
 for morph, info in sorted(candidates.items(), key=lambda x: x[1]["type"]):
     tk_count_tiktoken = None
     tk_ids_tiktoken = None
+    tk_count_spaced = None
+    tk_ids_spaced = None
     tk_count_llama = None
-    
+
     if HAS_TIKTOKEN:
         tokens = enc_tiktoken.encode(morph)
         tk_count_tiktoken = len(tokens)
         tk_ids_tiktoken = tokens
-    
+        # Forme en contexte : précédé d'un espace (position 2+ dans une expression)
+        tokens_spaced = enc_tiktoken.encode(" " + morph)
+        tk_count_spaced = len(tokens_spaced)
+        tk_ids_spaced = tokens_spaced
+
     if HAS_LLAMA:
         tokens = enc_llama.encode(morph, add_special_tokens=False)
         tk_count_llama = len(tokens)
-    
+
     passed = True
     if tk_count_tiktoken and tk_count_tiktoken > 1:
         passed = False
-    
+    if tk_count_spaced and tk_count_spaced > 1:
+        passed = False
+
     status = "✓" if passed else "✗"
     if passed:
         pass_count += 1
     else:
         fail_count += 1
         fail_list.append(morph)
-    
-    tiktoken_str = f"{tk_count_tiktoken} tk (ids: {tk_ids_tiktoken})" if tk_count_tiktoken else "N/A"
+
+    tiktoken_str = f"{tk_count_tiktoken}/{tk_count_spaced} tk (ids: {tk_ids_tiktoken})" if tk_count_tiktoken else "N/A"
     llama_str = f"{tk_count_llama} tk" if tk_count_llama else ""
-    
-    print(f"  {status} {morph:8s} │ tiktoken: {tiktoken_str:30s} │ {llama_str:10s} │ {info['type']:12s} │ {info['means']}")
-    
+
+    print(f"  {status} {morph:8s} │ tiktoken seul/espacé: {tiktoken_str:30s} │ {llama_str:10s} │ {info['type']:12s} │ {info['means']}")
+
     results[morph] = {
         "type": info["type"],
         "means": info["means"],
         "tiktoken_tokens": tk_count_tiktoken,
         "tiktoken_ids": tk_ids_tiktoken,
+        "tiktoken_tokens_spaced": tk_count_spaced,
+        "tiktoken_ids_spaced": tk_ids_spaced,
         "llama_tokens": tk_count_llama,
         "passed": passed,
     }
 
 print(f"\n  Résultat : {pass_count} passent / {fail_count} échouent")
 if fail_list:
-    print(f"  Échecs (>1 token) : {', '.join(fail_list)}")
+    print(f"  Échecs (>1 token seul ou espacé) : {', '.join(fail_list)}")
     print(f"\n  → Ces morphèmes doivent être raccourcis ou remplacés.")
 
 # ============================================
@@ -257,17 +275,21 @@ if fail_list:
         "prev":  ["prv", "pv"],
         "pent":  ["pen", "pn"],
         "step":  ["stp", "st"],
+        "ita":   ["it", "ital"],
+        "ara":   ["arb", "ar", "arc"],
+        "dek":   ["dec", "ten", "dez"],
     }
-    
+
     for morph in fail_list:
         alts = alternatives.get(morph, [morph[:3], morph[:2]])
         print(f"  {morph} (ÉCHEC) → alternatives :")
         for alt in alts:
             if HAS_TIKTOKEN:
                 tokens = enc_tiktoken.encode(alt)
-                tk = len(tokens)
+                tokens_spaced = enc_tiktoken.encode(" " + alt)
+                tk = max(len(tokens), len(tokens_spaced))
                 status = "✓" if tk == 1 else "✗"
-                print(f"    {status} {alt:6s} → {tk} token(s) (ids: {tokens})")
+                print(f"    {status} {alt:6s} → seul: {len(tokens)} tk, espacé: {len(tokens_spaced)} tk (ids: {tokens})")
             else:
                 print(f"    ? {alt:6s} → non testable")
 

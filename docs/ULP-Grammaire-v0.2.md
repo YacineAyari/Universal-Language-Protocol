@@ -293,7 +293,7 @@ target_morph   = "txt" | "doc" | "src" | "dat" | "usr"
 mod_morph      = "pro" | "inf" | "det" | "form" | "tech" | "ami"
                | "fun" | "pol" | "short" | "lon" | "pub"
 lang_morph     = "eng" | "fra" | "esp" | "ger" | "kor" | "por"
-               | "ita" | "rus" | "ara" | "hin"
+               | "it" | "rus" | "arb" | "hin"
 struct_morph   = "ask" | "cond" | "neg" | "akt" | "lim" | "cert"
 domain_morph   = "jur" | "med" | "fin" | "edu" | "sci" | "dev" | "exp"
 fmt_morph      = "json" | "csv" | "md" | "html" | "tbl" | "bul"
@@ -419,6 +419,8 @@ Tokens FR : 20 │ Tokens ULP : 9 │ Ratio : 2.22x
 
 Les morphèmes sont conçus pour être encodés comme **1 token BPE** (tiktoken cl100k_base). Beaucoup ressemblent à des fragments anglais — c'est un compromis pragmatique pour les tokenizers existants.
 
+**Règle de validation (v0.2.1)** : un morphème doit faire 1 token **seul** (`encode("morph")`) **et précédé d'un espace** (`encode(" morph")`), car BPE fusionne l'espace dans le token pour tout morphème en position 2+ d'une expression. Trois morphèmes qui échouaient en contexte ont été remplacés : `ita`→`it`, `ara`→`arb`, `dek`→`dec`.
+
 **Stratégie deux temps validée :**
 - **v0.1/v0.2** : morphèmes compatibles tokenizers existants (fragments anglais à 1 token BPE)
 - **v1.0** : morphèmes neutres (n'existant dans aucune langue) avec tokenizer dédié ou amélioré
@@ -449,3 +451,4 @@ Le lexique peut être étendu en ajoutant de nouveaux morphèmes sans modifier l
 |---|---|---|
 | v0.1 | Avril 2026 | Grammaire initiale avec séparateur `·` |
 | v0.2 | Avril 2026 | Espace remplace `·`, suppression `tgt`, littéral EN, ratio 0.99x→1.50x |
+| v0.2.1 | Juillet 2026 | Validation tokenizer en contexte : `ita`→`it`, `ara`→`arb`, `dek`→`dec` |

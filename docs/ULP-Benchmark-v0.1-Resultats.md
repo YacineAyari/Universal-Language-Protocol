@@ -169,8 +169,8 @@ Le benchmark v0.1 est un résultat honnête et nécessaire. Il montre que :
 
 | Fichier | Description |
 |---|---|
-| `ulp-benchmark-100.json` | Résultats détaillés (110 paires avec tokens exacts) |
-| `ulp_benchmark_100.py` | Script de benchmark (reproductible) |
+| `data/ulp-benchmark-v0.1.json` | Résultats détaillés (110 paires avec tokens exacts) |
+| `scripts/ulp_benchmark_100.py` | Script de benchmark (reproductible) |
 
 ---
 

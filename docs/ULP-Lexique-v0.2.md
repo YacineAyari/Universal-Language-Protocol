@@ -1,5 +1,17 @@
 # ULP Lexique v0.2 — Spécification complète
 
+## Changements v0.2 → v0.2.1
+
+La validation initiale ne testait chaque morphème que sous sa forme isolée (`encode("morph")`). Or dans une expression ULP réelle, tout morphème en position 2+ est précédé d'un espace, que BPE fusionne dans le token : la forme qui compte est `encode(" morph")`. Trois morphèmes passaient isolés mais coûtaient **2 tokens en contexte** — ils sont remplacés :
+
+| Ancien | Nouveau | Type | Note |
+|---|---|---|---|
+| `ita` | `it` | language | Code ISO 639-1 de l'italien |
+| `ara` | `arb` | language | Code ISO 639-3 de l'arabe standard |
+| `dek` | `dec` | numeric | *déca*, cohérent avec `tri`/`pent` |
+
+La règle de validation devient : **1 token seul ET 1 token précédé d'un espace**. Les 78 morphèmes du lexique passent désormais les deux tests (voir `data/ulp-lexicon-v0.2.json`, champs `tiktoken_ids` et `tiktoken_ids_spaced`).
+
 ## Changements v0.1 → v0.2
 
 - **L'espace remplace `·`** : `ton·pro` → `ton pro` ou simplement `pro` en contexte
@@ -7,7 +19,7 @@
 - **Littéral en anglais** : `[excuses retard]` → `[apology delay]`
 - **Chiffres directs** : `lon tri nod` ou `lon 3 nod` — les deux sont valides
 
-Le lexique reste à **78 morphèmes**, tous à **1 token BPE** (tiktoken cl100k_base).
+Le lexique reste à **78 morphèmes**, tous à **1 token BPE** (tiktoken cl100k_base), seuls comme précédés d'un espace. Les token IDs listés ci-dessous sont ceux de la forme isolée.
 
 ---
 
@@ -101,10 +113,10 @@ Qualifient le contexte thématique. Suivent `exp` pour les personas.
 | `fra` | 43389 | Français | `lang fra` |
 | `esp` | 25632 | Espagnol | `trad esp txt` |
 | `ger` | 1414 | Allemand | `trad ger txt` |
-| `ita` | 6388 | Italien | `trad ita txt` |
+| `it` | 275 | Italien | `trad it txt` |
 | `por` | 4406 | Portugais | `trad por txt` |
 | `rus` | 20962 | Russe | `lang rus` |
-| `ara` | 5169 | Arabe | `lang ara` |
+| `arb` | 76370 | Arabe | `lang arb` |
 | `hin` | 42657 | Hindi | `lang hin` |
 | `kor` | 41817 | Coréen | `trad kor txt` |
 
@@ -149,7 +161,7 @@ Qualifient le contexte thématique. Suivent `exp` pour les personas.
 |---|---|---|---|
 | `tri` | 23254 | 3 | Valide, mais `3` est souvent plus efficace |
 | `pent` | 46225 | 5 | Valide, mais `5` est souvent plus efficace |
-| `dek` | 77373 | 10 | Valide, mais `10` est souvent plus efficace |
+| `dec` | 8332 | 10 | Valide, mais `10` est souvent plus efficace |
 
 **Règle v0.2** : utiliser le chiffre direct quand il est plus court en tokens. `lon 3 nod` vs `lon tri nod` — les deux sont valides, le plus court gagne.
 
@@ -229,10 +241,10 @@ Qualifient le contexte thématique. Suivent `exp` pour les personas.
 | 39 | `fra` | 43389 | language | Français |
 | 40 | `esp` | 25632 | language | Español |
 | 41 | `ger` | 1414 | language | Deutsch |
-| 42 | `ita` | 6388 | language | Italiano |
+| 42 | `it` | 275 | language | Italiano |
 | 43 | `por` | 4406 | language | Português |
 | 44 | `rus` | 20962 | language | Русский |
-| 45 | `ara` | 5169 | language | العربية |
+| 45 | `arb` | 76370 | language | العربية |
 | 46 | `hin` | 42657 | language | हिन्दी |
 | 47 | `kor` | 41817 | language | 한국어 |
 | 48 | `ton` | 783 | mod_type | tone/register |
@@ -252,7 +264,7 @@ Qualifient le contexte thématique. Suivent `exp` pour les personas.
 | 62 | `short` | 8846 | mod_value | short/brief |
 | 63 | `tri` | 23254 | numeric | 3 |
 | 64 | `pent` | 46225 | numeric | 5 |
-| 65 | `dek` | 77373 | numeric | 10 |
+| 65 | `dec` | 8332 | numeric | 10 |
 | 66 | `ask` | 1091 | structure | question |
 | 67 | `cond` | 1321 | structure | condition/if |
 | 68 | `neg` | 29875 | structure | negation |
@@ -275,3 +287,4 @@ Qualifient le contexte thématique. Suivent `exp` pour les personas.
 |---|---|---|---|
 | v0.1 | Avril 2026 | 78 | Version initiale. Séparateur `·`. Ratio 0.99x. |
 | v0.2 | Avril 2026 | 78 | Espace remplace `·`, `tgt` supprimé, littéral EN, chiffres directs. Ratio **1.50x**. |
+| v0.2.1 | Juillet 2026 | 78 | Validation en contexte (`" morph"` = 1 token). `ita`→`it`, `ara`→`arb`, `dek`→`dec`. |

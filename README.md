@@ -45,7 +45,7 @@ All numbers measured with `tiktoken cl100k_base` (GPT-4 tokenizer) on 110 real-w
 | Category | Ratio | Best use case |
 |---|---|---|
 | Summarization | **2.36x** | "Summarize in 3 bullet points" |
-| Translation | **2.17x** | "Translate FR→EN, formal tone" |
+| Translation | **2.23x** | "Translate FR→EN, formal tone" |
 | System prompts | **2.12x** | Persona + constraints + tone |
 | Format conversion | **2.00x** | "Convert JSON to CSV" |
 | Rewriting | **1.70x** | "Simplify for general audience" |
@@ -95,17 +95,17 @@ gen [poem ocean sunset]               → literal creative prompt
 
 ### Lexicon: 78 morphemes, all validated at 1 token BPE
 
-Every morpheme in ULP is **exactly 1 BPE token** in tiktoken cl100k_base. This was validated empirically — 81 candidates were tested, 19 failed and were replaced with alternatives that pass.
+Every morpheme in ULP is **exactly 1 BPE token** in tiktoken cl100k_base — both standalone (`encode("morph")`) and preceded by a space (`encode(" morph")`), which is how it actually appears mid-expression since BPE merges the leading space into the token. This was validated empirically — 81 candidates were tested, 19 failed and were replaced with alternatives that pass. A v0.2.1 audit added the leading-space check and replaced 3 morphemes that cost 2 tokens in context (`ita`→`it`, `ara`→`arb`, `dek`→`dec`).
 
 | Category | Count | Examples |
 |---|---|---|
 | Actions | 19 | `gen` `ext` `impl` `sum` `trad` `eval` `cls` `fmt` `rank` ... |
 | Domains | 8 | `exp` `jur` `med` `fin` `edu` `sci` `dev` `rol` |
 | Formats | 10 | `json` `csv` `md` `html` `tbl` `bul` `par` `step` `rap` `nar` |
-| Languages | 10 | `eng` `fra` `esp` `ger` `ita` `por` `rus` `ara` `hin` `kor` |
+| Languages | 10 | `eng` `fra` `esp` `ger` `it` `por` `rus` `arb` `hin` `kor` |
 | Mod types | 6 | `ton` `lon` `lang` `urg` `cert` `pub` |
 | Mod values | 9 | `pro` `inf` `form` `tech` `ami` `fun` `pol` `det` `short` |
-| Numerics | 3 | `tri` `pent` `dek` |
+| Numerics | 3 | `tri` `pent` `dec` |
 | Structures | 7 | `ask` `cond` `neg` `rez` `prev` `akt` `lim` |
 | Targets | 6 | `txt` `dat` `doc` `src` `usr` `tgt` |
 
@@ -145,6 +145,7 @@ Analyzed **933,921 real prompts** from the [LMSYS-Chat-1M](https://huggingface.c
 - 81 candidate morphemes tested against tiktoken cl100k_base
 - 62 passed (1 token), 19 failed (2 tokens) → replaced with alternatives
 - Final lexicon: **78 morphemes**, 100% at 1 token BPE, 9 categories
+- v0.2.1: validation extended to the in-context form (`" morph"`, leading space merged by BPE) — 3 morphemes that cost 2 tokens mid-expression were replaced (`ita`→`it`, `ara`→`arb`, `dek`→`dec`)
 - Missing: Chinese (`zho`) and Japanese (`jpn`) — no 1-token alternative found (planned for v1.0 with dedicated tokenizer)
 
 ### Benchmark — Honest results
@@ -180,12 +181,13 @@ First benchmark (v0.1) showed **0.99x** — ULP wasn't compressing at all. The `
 │   ├── ULP-Benchmark-v0.2-Resultats.md    ← Optimized benchmark (1.50x)
 │   └── ULP-100-Traductions.md             ← 110 translation examples
 ├── data/
-│   ├── ulp-lexicon-v0.1.json              ← Lexicon with token IDs
-│   ├── ulp-benchmark-100.json             ← v0.1 benchmark raw data
-│   ├── ulp-benchmark-v02.json             ← v0.2 benchmark raw data
+│   ├── ulp-lexicon-v0.2.json              ← Current lexicon (dual-form token validation)
+│   ├── ulp-lexicon-v0.1.json              ← v0.1 lexicon (historical)
+│   ├── ulp-benchmark-v0.1.json            ← v0.1 benchmark raw data
+│   ├── ulp-benchmark-v0.2.json            ← v0.2 benchmark raw data
 │   ├── ulp-analysis-full-report.json      ← Corpus analysis results
 │   ├── ulp-morpheme-candidates.json       ← Initial candidates
-│   └── ulp-tokenizer-validation.json      ← Tokenizer test results
+│   └── ulp-tokenizer-validation.json      ← Tokenizer test results (historical)
 ├── scripts/
 │   ├── ulp_analyze_lmsys.py               ← Corpus analysis script
 │   ├── ulp_validate_tokenizer.py          ← Tokenizer validation
@@ -194,6 +196,7 @@ First benchmark (v0.1) showed **0.99x** — ULP wasn't compressing at all. The `
 │   ├── ulp_benchmark_v02.py               ← v0.2 benchmark
 │   ├── ulp_optimize.py                    ← Optimization tests
 │   └── ulp_diag.py                        ← Parquet diagnostic
+├── requirements.txt
 └── LICENSE
 ```
 
