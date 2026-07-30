@@ -1,4 +1,4 @@
-# ULP Grammaire v0.2 — Spécification formelle
+# ULP Grammaire v0.3 — Spécification formelle
 
 ## Changements v0.1 → v0.2
 
@@ -43,7 +43,7 @@ Exemples :
 | `gen txt` | Génère du texte | ACTION + CIBLE |
 | `gen txt pro` | Génère du texte, ton professionnel | ACTION + CIBLE + MODIF |
 | `gen txt pro short` | Génère du texte, ton pro, court | ACTION + CIBLE + 2 MODIFS |
-| `gen txt pro short neg jargon` | …sans jargon | ACTION + CIBLE + MODIFS + CONTRAINTE |
+| `gen txt pro short not [jargon]` | …sans jargon | ACTION + CIBLE + MODIFS + CONTRAINTE |
 
 ### 1.2 Ordre des éléments
 
@@ -126,6 +126,8 @@ ask [quantum computing]
 
 Tout ce qui est entre crochets est du **contenu verbatim** transmis tel quel à l'IA, sans interprétation ULP. C'est le mécanisme d'échappement.
 
+**Espace de noms distinct (v0.3)** : les crochets forment un espace de noms littéral, sans aucune interprétation morphémique. Dans `cls [pos|neg|neu]`, `neg` est un label verbatim (l'abréviation anglaise de *negative*), pas un morphème ULP — aucune collision possible avec le lexique. C'est aussi pour éliminer toute confusion de surface que le morphème de négation s'appelle `not` depuis la v0.3.
+
 **Règle importante** : le contenu littéral est écrit en **anglais** pour profiter de l'optimisation du tokenizer. `[excuses retard livraison]` (5 tokens) → `[apology delayed shipment]` (4 tokens).
 
 ### 3.3 Règle de non-imbrication
@@ -182,7 +184,7 @@ Chaîne de 3 :
 
 Pipeline complet :
   eval emo txt cls [pos|neg|neu] rank [0:1] ;
-  cond neg gen rap [why] ;
+  cond [neg] gen rap [why] ;
   fmt json
 ```
 
@@ -196,23 +198,25 @@ Chaque bloc séparé par `;` est une expression ULP complète qui respecte l'ord
 
 ### 6.1 Conditions (`cond`)
 
-Le morphème `cond` introduit une condition :
+Le morphème `cond` introduit une condition. Quand la condition porte sur un label issu d'une classification, le label est référencé entre crochets (espace de noms littéral) :
 
 ```
-cond neg gen rap [why]         → si négatif, générer un rapport expliquant pourquoi
+cond [neg] gen rap [why]       → si classé négatif, générer un rapport expliquant pourquoi
 cond rank<0.5 gen [suggestions]  → si le score < 0.5, générer des suggestions
 ```
 
-### 6.2 Négation (`neg`)
+### 6.2 Négation (`not`)
 
-Le morphème `neg` s'attache à n'importe quel concept pour l'inverser. Il se place dans la zone des contraintes (fin d'expression) :
+Le morphème `not` (v0.3, remplace `neg`) s'attache à n'importe quel concept pour l'inverser. Il se place dans la zone des contraintes (fin d'expression) :
 
 ```
-neg jargon                     → pas de jargon
-neg [diagnosis]                → ne pas diagnostiquer
-neg simp                       → ne pas simplifier
-neg def                        → ne pas donner de réponse définitive
+not [jargon]                   → pas de jargon
+not [diagnosis]                → ne pas diagnostiquer
+not simp                       → ne pas simplifier
+not def                        → ne pas donner de réponse définitive
 ```
+
+`not` s'applique à un morphème du lexique (`not simp`, `not def`) ou à un littéral entre crochets (`not [jargon]` — *jargon* fait 2 tokens BPE et ne peut donc pas être un morphème).
 
 ### 6.3 Questions (`ask`)
 
@@ -229,11 +233,13 @@ ask [encryption] tech det      → comment fonctionne le chiffrement ? (techniqu
 Pour définir un rôle/persona. Se place en **début d'expression**, avant l'action :
 
 ```
-imag exp jur fra pro cert exp neg def lang fra
+imag exp jur fra pro cert not def lang fra
 = "Expert juridique français, ton pro, expliciter l'incertitude, pas de définitif, en français"
 ```
 
 La v0.2 supprime `rol·` car `imag` suivi de `exp` est non ambigu. Les domaines (`jur`, `med`, `fin`, `edu`, `sci`, `dev`) suivent directement `exp`.
+
+**Convention v0.3** : `cert` seul signifie « expliciter le niveau de certitude / signaler l'incertitude ». L'ancien `cert exp` donnait à `exp` un second sens (« expliciter ») en violation de la bijection — et coûtait 1 token de plus.
 
 ---
 
@@ -293,8 +299,8 @@ target_morph   = "txt" | "doc" | "src" | "dat" | "usr"
 mod_morph      = "pro" | "inf" | "det" | "form" | "tech" | "ami"
                | "fun" | "pol" | "short" | "lon" | "pub"
 lang_morph     = "eng" | "fra" | "esp" | "ger" | "kor" | "por"
-               | "ita" | "rus" | "ara" | "hin"
-struct_morph   = "ask" | "cond" | "neg" | "akt" | "lim" | "cert"
+               | "it" | "rus" | "arb" | "hin" | "zh" | "ja"
+struct_morph   = "ask" | "cond" | "not" | "akt" | "lim" | "cert"
 domain_morph   = "jur" | "med" | "fin" | "edu" | "sci" | "dev" | "exp"
 fmt_morph      = "json" | "csv" | "md" | "html" | "tbl" | "bul"
                | "par" | "step" | "rap" | "nar"
@@ -341,14 +347,13 @@ FR : Tu es un assistant spécialisé en droit français. Réponds de
      manière précise et cite tes sources. Si tu n'es pas sûr,
      dis-le clairement. Ne donne jamais de conseil juridique
      définitif. Réponds en français. Utilise un ton professionnel.
-ULP: imag exp jur fra pro cert exp neg def lang fra
-     │    │   │   │   │   │    │   │   │   │    │
-     │    │   │   │   │   │    │   │   │   │    └─ français
-     │    │   │   │   │   │    │   │   │   └─ langue
-     │    │   │   │   │   │    │   │   └─ définitif
-     │    │   │   │   │   │    │   └─ négation
-     │    │   │   │   │   │    └─ expliciter (incertitude)
-     │    │   │   │   │   └─ certitude
+ULP: imag exp jur fra pro cert not def lang fra
+     │    │   │   │   │   │    │   │   │    │
+     │    │   │   │   │   │    │   │   │    └─ français
+     │    │   │   │   │   │    │   │   └─ langue
+     │    │   │   │   │   │    │   └─ définitif
+     │    │   │   │   │   │    └─ négation
+     │    │   │   │   │   └─ expliciter l'incertitude (v0.3 : cert seul)
      │    │   │   │   └─ professionnel
      │    │   │   └─ français (contexte)
      │    │   └─ juridique
@@ -419,16 +424,18 @@ Tokens FR : 20 │ Tokens ULP : 9 │ Ratio : 2.22x
 
 Les morphèmes sont conçus pour être encodés comme **1 token BPE** (tiktoken cl100k_base). Beaucoup ressemblent à des fragments anglais — c'est un compromis pragmatique pour les tokenizers existants.
 
+**Règle de validation (v0.2.1)** : un morphème doit faire 1 token **seul** (`encode("morph")`) **et précédé d'un espace** (`encode(" morph")`), car BPE fusionne l'espace dans le token pour tout morphème en position 2+ d'une expression. Trois morphèmes qui échouaient en contexte ont été remplacés : `ita`→`it`, `ara`→`arb`, `dek`→`dec`.
+
 **Stratégie deux temps validée :**
 - **v0.1/v0.2** : morphèmes compatibles tokenizers existants (fragments anglais à 1 token BPE)
 - **v1.0** : morphèmes neutres (n'existant dans aucune langue) avec tokenizer dédié ou amélioré
 
 ### 11.2 Benchmark v0.2
 
-| Métrique | v0.1 | v0.2 |
+| Métrique | v0.1 | v0.2+ |
 |---|---|---|
 | Ratio global | 0.99x | **1.50x** |
-| Économie | -1.3% | **+33.4%** |
+| Économie | -1.3% | **+33.5%** |
 | ULP meilleur | 38/110 | **97/110** |
 | ULP pire | 56/110 | **7/110** |
 | Meilleur cas | 2.86x | **6.33x** |
@@ -449,3 +456,5 @@ Le lexique peut être étendu en ajoutant de nouveaux morphèmes sans modifier l
 |---|---|---|
 | v0.1 | Avril 2026 | Grammaire initiale avec séparateur `·` |
 | v0.2 | Avril 2026 | Espace remplace `·`, suppression `tgt`, littéral EN, ratio 0.99x→1.50x |
+| v0.2.1 | Juillet 2026 | Validation tokenizer en contexte : `ita`→`it`, `ara`→`arb`, `dek`→`dec` |
+| v0.3 | Juillet 2026 | Bijection stricte : `neg`→`not`, `cert` seul, crochets = espace de noms littéral. Ajout `zh`/`ja`. |

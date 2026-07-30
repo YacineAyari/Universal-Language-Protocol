@@ -7,6 +7,14 @@ Applique les 4 optimisations v0.2 sur toutes les 110 paires :
   3. Littéral en anglais dans [ ]
   4. Chiffres directs quand plus efficace
 
+v0.2.1 : lexique corrigé — `ita`→`it`, `ara`→`arb`, `dek`→`dec`
+(les anciens morphèmes coûtaient 2 tokens précédés d'un espace).
+
+v0.3 : bijection stricte — `neg`→`not` (le label `neg` de [pos|neg|neu]
+est un littéral, espace de noms distinct) ; `cert` seul remplace
+`cert exp` (`exp` ne signifie plus que "expert") ; langues `zh`/`ja`
+ajoutées au lexique (80 morphèmes).
+
 Prérequis : pip install tiktoken
 Usage : python ulp_benchmark_v02.py
 Sortie : ulp-benchmark-v02.json
@@ -71,10 +79,10 @@ pairs = [
      "ulp": "trad ger txt pro"},
     {"id": "trad-05", "cat": "translation", "lang": "fr",
      "natural": "Traduis ce document technique du français vers l'anglais sans simplifier le vocabulaire",
-     "ulp": "trad fra eng doc tech neg simp"},
+     "ulp": "trad fra eng doc tech not simp"},
     {"id": "trad-06", "cat": "translation", "lang": "en",
      "natural": "Can you translate this to Italian and keep it concise?",
-     "ulp": "trad ita txt short"},
+     "ulp": "trad it txt short"},
     {"id": "trad-07", "cat": "translation", "lang": "es",
      "natural": "Traduce este párrafo al inglés manteniendo el tono formal",
      "ulp": "trad eng txt form"},
@@ -149,13 +157,13 @@ pairs = [
     # ── 5. PROMPTS SYSTÈME (10) ──
     {"id": "sys-01", "cat": "system_prompt", "lang": "fr",
      "natural": "Tu es un assistant spécialisé en droit français. Réponds de manière précise et cite tes sources. Si tu n'es pas sûr, dis-le clairement. Ne donne jamais de conseil juridique définitif. Réponds en français. Utilise un ton professionnel.",
-     "ulp": "imag exp jur fra pro cert exp neg def lang fra"},
+     "ulp": "imag exp jur fra pro cert not def lang fra"},
     {"id": "sys-02", "cat": "system_prompt", "lang": "en",
      "natural": "You are a helpful coding assistant. Always provide code examples. Use Python unless specified otherwise. Include comments in the code. If the question is ambiguous, ask for clarification before coding.",
      "ulp": "imag exp dev impl src [Python] fmt [commented code] cond [ambiguous] ask"},
     {"id": "sys-03", "cat": "system_prompt", "lang": "en",
      "natural": "You are a medical information assistant. Never diagnose conditions. Always recommend consulting a healthcare professional. Use clear, non-technical language.",
-     "ulp": "imag exp med neg [diagnosis] lim [recommend professional] simp"},
+     "ulp": "imag exp med not [diagnosis] lim [recommend professional] simp"},
     {"id": "sys-04", "cat": "system_prompt", "lang": "en",
      "natural": "Act as a senior software architect. Review code for best practices, security vulnerabilities, and performance issues. Be direct and concise.",
      "ulp": "imag exp dev eval src akt [best practices|security|perf] pro short"},
@@ -453,12 +461,14 @@ print(f"  ULP meilleur: {better} │ Égal: {equal} │ ULP pire: {worse}")
 # Sauvegarder
 output = {
     "tokenizer": "cl100k_base (tiktoken)",
-    "version": "v0.2",
+    "version": "v0.3",
     "optimizations": [
         "Space instead of · for type+value composition",
         "Removed tgt· prefix (txt/doc/src/dat standalone)",
         "Literal content in English inside [ ]",
-        "Direct numbers instead of tri/pent/dek when cheaper"
+        "Direct numbers instead of tri/pent/dec when cheaper",
+        "Lexicon fix: ita->it, ara->arb, dek->dec (1 token with leading space)",
+        "Strict bijection: neg->not, cert alone replaces cert exp; zh/ja added (lexicon v0.3)"
     ],
     "pairs_count": len(results),
     "total_tokens_natural": total_nat,

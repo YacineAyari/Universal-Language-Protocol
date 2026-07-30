@@ -1,0 +1,10 @@
+# Requis pour les benchmarks et la validation tokenizer
+tiktoken>=0.5
+
+# Optionnel — analyse du corpus LMSYS-Chat-1M (ulp_analyze_lmsys.py, ulp_diag.py)
+# pandas>=2.0
+# pyarrow>=14.0
+
+# Optionnel — validation contre le tokenizer Llama 3 (ulp_validate_tokenizer.py)
+# transformers>=4.40
+# sentencepiece>=0.2

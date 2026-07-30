@@ -11,14 +11,14 @@ Le benchmark v0.2 mesure l'efficacité du ULP optimisé sur **110 paires** (lang
 | Métrique | v0.1 | v0.2 | Évolution |
 |---|---|---|---|
 | Ratio global | 0.99x | **1.50x** | +51% |
-| Économie globale | -1.3% | **+33.4%** | — |
+| Économie globale | -1.3% | **+33.5%** | — |
 | Médiane | 0.96x | **1.43x** | +49% |
 | Meilleur cas | 2.86x | **6.33x** | +121% |
 | Pire cas | 0.52x | 0.67x | +29% |
 | ULP meilleur | 38/110 (35%) | **97/110 (88%)** | +155% |
 | ULP pire | 56/110 (51%) | **7/110 (6%)** | -88% |
 | Tokens NL total | 1 600 | 1 600 | — |
-| Tokens ULP total | 1 621 | **1 066** | -34% |
+| Tokens ULP total | 1 621 | **1 064** | -34% |
 
 ---
 
@@ -27,8 +27,8 @@ Le benchmark v0.2 mesure l'efficacité du ULP optimisé sur **110 paires** (lang
 | Catégorie | N | NL moy | ULP moy | Ratio | Min | Max |
 |---|---|---|---|---|---|---|
 | Summarization | 10 | 13.4 | 6.9 | **2.36x** | 1.21 | 6.33 |
-| Translation | 10 | 12.6 | 6.3 | **2.17x** | 1.00 | 4.25 |
-| System prompt | 10 | 31.9 | 17.0 | **2.12x** | 1.10 | 5.45 |
+| Translation | 10 | 12.6 | 6.2 | **2.23x** | 1.00 | 4.25 |
+| System prompt | 10 | 31.9 | 16.9 | **2.18x** | 1.10 | 6.00 |
 | Conversion | 8 | 9.1 | 5.0 | **2.00x** | 1.25 | 3.00 |
 | Rewrite | 8 | 10.0 | 6.5 | **1.70x** | 1.00 | 2.57 |
 | Extraction | 8 | 12.1 | 9.0 | 1.39x | 0.77 | 1.86 |
@@ -76,7 +76,7 @@ v0.2 : [apology delayed shipment]        → 5 tokens
 
 ### 4. Chiffres directs
 
-Les numériques ULP (`tri`, `pent`, `dek`) sont remplacés par les chiffres quand c'est plus efficace.
+Les numériques ULP (`tri`, `pent`, `dec`) sont remplacés par les chiffres quand c'est plus efficace.
 
 ```
 v0.1 : rank·[1:tri]    → 7 tokens
@@ -123,9 +123,9 @@ v0.2 : rank [1:3]      → 5 tokens
 
 | Fichier | Description |
 |---|---|
-| `ulp-benchmark-v02.json` | Résultats détaillés (110 paires, tokens exacts) |
-| `ulp_benchmark_v02.py` | Script de benchmark (reproductible) |
-| `ulp-benchmark-100.json` | Résultats v0.1 (pour comparaison) |
+| `data/ulp-benchmark-v0.2.json` | Résultats détaillés (110 paires, tokens exacts) |
+| `scripts/ulp_benchmark_v02.py` | Script de benchmark (reproductible) |
+| `data/ulp-benchmark-v0.1.json` | Résultats v0.1 (pour comparaison) |
 
 ---
 
@@ -135,3 +135,5 @@ v0.2 : rank [1:3]      → 5 tokens
 |---|---|---|---|---|
 | v0.1 | Avril 2026 | 0.99x | 38/110 (35%) | Première mesure. Le `·` coûte 1 token. |
 | v0.2 | Avril 2026 | **1.50x** | **97/110 (88%)** | Espace, pas de tgt, littéral EN, chiffres directs. |
+| v0.2.1 | Juillet 2026 | **1.50x** | **97/110 (88%)** | Lexique corrigé (`ita`→`it`, `ara`→`arb`, `dek`→`dec`). Translation : 2.17x→2.23x. |
+| v0.3 | Juillet 2026 | **1.50x** | **97/110 (88%)** | Bijection stricte (`neg`→`not`, `cert` seul). System prompt : 2.12x→2.18x, max 6.00x. |

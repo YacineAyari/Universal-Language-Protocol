@@ -1,0 +1,165 @@
+{
+  "tokenizer": "cl100k_base (tiktoken)",
+  "lexicon": "v0.3 (84 morphemes)",
+  "corpus": "10 synthetic but realistic MCP tool definitions",
+  "method": "descriptions and parameter descriptions rewritten in ULP; JSON schema structure unchanged",
+  "tools_count": 10,
+  "desc_tokens_nl": 429,
+  "desc_tokens_ulp": 280,
+  "desc_ratio": 1.53,
+  "full_tokens_nl": 1436,
+  "full_tokens_ulp": 1169,
+  "full_ratio": 1.23,
+  "full_saving_pct": 18.6,
+  "avg_tokens_per_tool_nl": 143.6,
+  "avg_tokens_per_tool_ulp": 116.9,
+  "extrapolation_per_request": {
+    "10": {
+      "tokens_nl": 1436,
+      "tokens_ulp": 1169,
+      "tokens_saved": 267
+    },
+    "25": {
+      "tokens_nl": 3590,
+      "tokens_ulp": 2922,
+      "tokens_saved": 668
+    },
+    "50": {
+      "tokens_nl": 7180,
+      "tokens_ulp": 5845,
+      "tokens_saved": 1335
+    },
+    "83": {
+      "tokens_nl": 11919,
+      "tokens_ulp": 9703,
+      "tokens_saved": 2216
+    },
+    "100": {
+      "tokens_nl": 14360,
+      "tokens_ulp": 11690,
+      "tokens_saved": 2670
+    }
+  },
+  "tools": [
+    {
+      "name": "create_pull_request",
+      "desc_tokens_nl": 55,
+      "desc_tokens_ulp": 39,
+      "desc_ratio": 1.41,
+      "params_tokens_nl": 61,
+      "params_tokens_ulp": 30,
+      "full_tokens_nl": 259,
+      "full_tokens_ulp": 206,
+      "full_ratio": 1.26,
+      "full_saving_pct": 20.5
+    },
+    {
+      "name": "list_issues",
+      "desc_tokens_nl": 48,
+      "desc_tokens_ulp": 36,
+      "desc_ratio": 1.33,
+      "params_tokens_nl": 47,
+      "params_tokens_ulp": 33,
+      "full_tokens_nl": 200,
+      "full_tokens_ulp": 171,
+      "full_ratio": 1.17,
+      "full_saving_pct": 14.5
+    },
+    {
+      "name": "read_file",
+      "desc_tokens_nl": 44,
+      "desc_tokens_ulp": 21,
+      "desc_ratio": 2.1,
+      "params_tokens_nl": 26,
+      "params_tokens_ulp": 12,
+      "full_tokens_nl": 144,
+      "full_tokens_ulp": 106,
+      "full_ratio": 1.36,
+      "full_saving_pct": 26.4
+    },
+    {
+      "name": "write_file",
+      "desc_tokens_nl": 48,
+      "desc_tokens_ulp": 27,
+      "desc_ratio": 1.78,
+      "params_tokens_nl": 16,
+      "params_tokens_ulp": 8,
+      "full_tokens_nl": 127,
+      "full_tokens_ulp": 96,
+      "full_ratio": 1.32,
+      "full_saving_pct": 24.4
+    },
+    {
+      "name": "web_search",
+      "desc_tokens_nl": 45,
+      "desc_tokens_ulp": 25,
+      "desc_ratio": 1.8,
+      "params_tokens_nl": 15,
+      "params_tokens_ulp": 12,
+      "full_tokens_nl": 121,
+      "full_tokens_ulp": 97,
+      "full_ratio": 1.25,
+      "full_saving_pct": 19.8
+    },
+    {
+      "name": "fetch_url",
+      "desc_tokens_nl": 34,
+      "desc_tokens_ulp": 23,
+      "desc_ratio": 1.48,
+      "params_tokens_nl": 7,
+      "params_tokens_ulp": 3,
+      "full_tokens_nl": 87,
+      "full_tokens_ulp": 71,
+      "full_ratio": 1.23,
+      "full_saving_pct": 18.4
+    },
+    {
+      "name": "send_message",
+      "desc_tokens_nl": 41,
+      "desc_tokens_ulp": 26,
+      "desc_ratio": 1.58,
+      "params_tokens_nl": 20,
+      "params_tokens_ulp": 7,
+      "full_tokens_nl": 126,
+      "full_tokens_ulp": 98,
+      "full_ratio": 1.29,
+      "full_saving_pct": 22.2
+    },
+    {
+      "name": "query_database",
+      "desc_tokens_nl": 38,
+      "desc_tokens_ulp": 28,
+      "desc_ratio": 1.36,
+      "params_tokens_nl": 8,
+      "params_tokens_ulp": 6,
+      "full_tokens_nl": 92,
+      "full_tokens_ulp": 80,
+      "full_ratio": 1.15,
+      "full_saving_pct": 13.0
+    },
+    {
+      "name": "create_event",
+      "desc_tokens_nl": 42,
+      "desc_tokens_ulp": 29,
+      "desc_ratio": 1.45,
+      "params_tokens_nl": 31,
+      "params_tokens_ulp": 21,
+      "full_tokens_nl": 168,
+      "full_tokens_ulp": 145,
+      "full_ratio": 1.16,
+      "full_saving_pct": 13.7
+    },
+    {
+      "name": "get_weather",
+      "desc_tokens_nl": 34,
+      "desc_tokens_ulp": 26,
+      "desc_ratio": 1.31,
+      "params_tokens_nl": 18,
+      "params_tokens_ulp": 14,
+      "full_tokens_nl": 112,
+      "full_tokens_ulp": 99,
+      "full_ratio": 1.13,
+      "full_saving_pct": 11.6
+    }
+  ]
+}

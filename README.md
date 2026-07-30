@@ -22,7 +22,7 @@ advice. Respond in French. Use a professional tone.
 The same instruction in ULP:
 
 ```
-imag exp jur fra pro cert exp neg def lang fra
+imag exp jur fra pro cert not def lang fra
 ```
 **10 tokens.** Same meaning. 6x compression. Repeated at every API call.
 
@@ -35,9 +35,10 @@ All numbers measured with `tiktoken cl100k_base` (GPT-4 tokenizer) on 110 real-w
 | Metric | Value |
 |---|---|
 | Global compression ratio | **1.50x** |
-| Token savings | **33.4%** |
+| Token savings | **33.5%** |
 | ULP wins | **97/110 pairs (88%)** |
-| Best case (system prompt FR) | **6.33x** |
+| Best case (summarization FR) | **6.33x** |
+| Best system prompt (FR) | **6.00x** |
 | Worst case (short EN query) | 0.67x |
 
 ### By category
@@ -45,8 +46,8 @@ All numbers measured with `tiktoken cl100k_base` (GPT-4 tokenizer) on 110 real-w
 | Category | Ratio | Best use case |
 |---|---|---|
 | Summarization | **2.36x** | "Summarize in 3 bullet points" |
-| Translation | **2.17x** | "Translate FR→EN, formal tone" |
-| System prompts | **2.12x** | Persona + constraints + tone |
+| Translation | **2.23x** | "Translate FR→EN, formal tone" |
+| System prompts | **2.18x** | Persona + constraints + tone |
 | Format conversion | **2.00x** | "Convert JSON to CSV" |
 | Rewriting | **1.70x** | "Simplify for general audience" |
 | Extraction | 1.39x | "Extract dates and names" |
@@ -58,6 +59,10 @@ All numbers measured with `tiktoken cl100k_base` (GPT-4 tokenizer) on 110 real-w
 | Multi-step | 1.30x | "Parse → extract → rank → format" |
 
 > **Note:** These are conservative results on short prompts (avg 14.5 tokens). Real-world system prompts (200-500 tokens) would show higher ratios.
+
+### MCP tool definitions
+
+A separate benchmark measures ULP on MCP tool definitions — the name + description + JSON schema injected into an agent's context **on every request**. Prose (tool and parameter descriptions) compresses at **1.53x**, but the JSON schema skeleton is untouchable, capping full definitions at **1.23x (18.6% savings)**. For an agent with 83 active tools that's ~2,200 tokens saved per request on a conservative corpus. See [ULP-Benchmark-MCP-Tools.md](docs/ULP-Benchmark-MCP-Tools.md).
 
 ---
 
@@ -93,20 +98,20 @@ gen [poem ocean sunset]               → literal creative prompt
 
 **4. That's it.** No articles, no conjugations, no prepositions. The AI infers the rest from morpheme types and position.
 
-### Lexicon: 78 morphemes, all validated at 1 token BPE
+### Lexicon: 84 morphemes, all validated at 1 token BPE
 
-Every morpheme in ULP is **exactly 1 BPE token** in tiktoken cl100k_base. This was validated empirically — 81 candidates were tested, 19 failed and were replaced with alternatives that pass.
+Every morpheme in ULP is **exactly 1 BPE token** in tiktoken cl100k_base — both standalone (`encode("morph")`) and preceded by a space (`encode(" morph")`), which is how it actually appears mid-expression since BPE merges the leading space into the token. This was validated empirically — 81 candidates were tested, 19 failed and were replaced with alternatives that pass. A v0.2.1 audit added the leading-space check and replaced 3 morphemes that cost 2 tokens in context (`ita`→`it`, `ara`→`arb`, `dek`→`dec`). v0.3 enforces strict bijection (`neg`→`not`, `cert` alone replaces `cert exp`), adds Chinese (`zh`) and Japanese (`ja`), and formalizes 4 morphemes the benchmark used informally (`nod`, `emo`, `email`, `def`).
 
 | Category | Count | Examples |
 |---|---|---|
 | Actions | 19 | `gen` `ext` `impl` `sum` `trad` `eval` `cls` `fmt` `rank` ... |
-| Domains | 8 | `exp` `jur` `med` `fin` `edu` `sci` `dev` `rol` |
-| Formats | 10 | `json` `csv` `md` `html` `tbl` `bul` `par` `step` `rap` `nar` |
-| Languages | 10 | `eng` `fra` `esp` `ger` `ita` `por` `rus` `ara` `hin` `kor` |
+| Domains | 9 | `exp` `jur` `med` `fin` `edu` `sci` `dev` `rol` `emo` |
+| Formats | 12 | `json` `csv` `md` `html` `tbl` `bul` `par` `step` `rap` `nar` `email` `nod` |
+| Languages | 12 | `eng` `fra` `esp` `ger` `it` `por` `rus` `arb` `hin` `kor` `zh` `ja` |
 | Mod types | 6 | `ton` `lon` `lang` `urg` `cert` `pub` |
-| Mod values | 9 | `pro` `inf` `form` `tech` `ami` `fun` `pol` `det` `short` |
-| Numerics | 3 | `tri` `pent` `dek` |
-| Structures | 7 | `ask` `cond` `neg` `rez` `prev` `akt` `lim` |
+| Mod values | 10 | `pro` `inf` `form` `tech` `ami` `fun` `pol` `det` `short` `def` |
+| Numerics | 3 | `tri` `pent` `dec` |
+| Structures | 7 | `ask` `cond` `not` `rez` `prev` `akt` `lim` |
 | Targets | 6 | `txt` `dat` `doc` `src` `usr` `tgt` |
 
 ---
@@ -118,7 +123,7 @@ Every morpheme in ULP is **exactly 1 BPE token** in tiktoken cl100k_base. This w
 | Summarize this paper as bullet points | `sum doc fmt bul` | 12 | 4 | 3.0x |
 | Translate FR→EN, formal tone | `trad fra eng txt form` | 12 | 5 | 2.4x |
 | Classify sentiment: pos/neg/neu | `eval emo txt cls [pos\|neg\|neu]` | 20 | 12 | 1.7x |
-| System prompt: legal expert FR | `imag exp jur fra pro cert exp neg def lang fra` | 60 | 10 | 6.0x |
+| System prompt: legal expert FR | `imag exp jur fra pro cert not def lang fra` | 60 | 10 | 6.0x |
 | Read → summarize → translate | `pars doc ; sum lon 5 nod ; trad eng` | 22 | 10 | 2.2x |
 | Write professional email | `gen email pro [client payment reminder]` | 15 | 8 | 1.9x |
 | Compare TCP vs UDP | `cmp [TCP\|UDP]` | 8 | 6 | 1.3x |
@@ -145,7 +150,8 @@ Analyzed **933,921 real prompts** from the [LMSYS-Chat-1M](https://huggingface.c
 - 81 candidate morphemes tested against tiktoken cl100k_base
 - 62 passed (1 token), 19 failed (2 tokens) → replaced with alternatives
 - Final lexicon: **78 morphemes**, 100% at 1 token BPE, 9 categories
-- Missing: Chinese (`zho`) and Japanese (`jpn`) — no 1-token alternative found (planned for v1.0 with dedicated tokenizer)
+- v0.2.1: validation extended to the in-context form (`" morph"`, leading space merged by BPE) — 3 morphemes that cost 2 tokens mid-expression were replaced (`ita`→`it`, `ara`→`arb`, `dek`→`dec`)
+- v0.3: strict bijection restored — `neg`→`not` (no surface clash with the `neg` label in `[pos|neg|neu]`, which is literal bracket content), `cert` alone means "state your uncertainty" so `exp` only ever means "expert". Chinese (`zh`) and Japanese (`ja`) added: the in-context validation found 1-token forms that the original `zho`/`jpn` candidates missed — lexicon now **84 morphemes, 12 languages**
 
 ### Benchmark — Honest results
 
@@ -174,26 +180,31 @@ First benchmark (v0.1) showed **0.99x** — ULP wasn't compressing at all. The `
 ├── docs/
 │   ├── ULP-Whitepaper-v2.0.pdf            ← Whitepaper (vision, état de l'art, benchmark)
 │   ├── ULP-Phase1.1-Analyse-Empirique.md  ← Corpus analysis (933K prompts)
-│   ├── ULP-Grammaire-v0.2.md              ← Grammar specification
-│   ├── ULP-Lexique-v0.2.md                ← Lexicon (78 morphemes)
+│   ├── ULP-Grammaire-v0.3.md              ← Grammar specification
+│   ├── ULP-Lexique-v0.3.md                ← Lexicon (84 morphemes)
 │   ├── ULP-Benchmark-v0.1-Resultats.md    ← First benchmark (honest 0.99x)
 │   ├── ULP-Benchmark-v0.2-Resultats.md    ← Optimized benchmark (1.50x)
+│   ├── ULP-Benchmark-MCP-Tools.md         ← MCP tool definitions benchmark (1.23x)
 │   └── ULP-100-Traductions.md             ← 110 translation examples
 ├── data/
-│   ├── ulp-lexicon-v0.1.json              ← Lexicon with token IDs
-│   ├── ulp-benchmark-100.json             ← v0.1 benchmark raw data
-│   ├── ulp-benchmark-v02.json             ← v0.2 benchmark raw data
+│   ├── ulp-lexicon-v0.3.json              ← Current lexicon (dual-form token validation)
+│   ├── ulp-lexicon-v0.1.json              ← v0.1 lexicon (historical)
+│   ├── ulp-benchmark-v0.1.json            ← v0.1 benchmark raw data
+│   ├── ulp-benchmark-v0.2.json            ← v0.2 benchmark raw data
+│   ├── ulp-benchmark-mcp.json             ← MCP tool definitions benchmark data
 │   ├── ulp-analysis-full-report.json      ← Corpus analysis results
 │   ├── ulp-morpheme-candidates.json       ← Initial candidates
-│   └── ulp-tokenizer-validation.json      ← Tokenizer test results
+│   └── ulp-tokenizer-validation.json      ← Tokenizer test results (historical)
 ├── scripts/
 │   ├── ulp_analyze_lmsys.py               ← Corpus analysis script
 │   ├── ulp_validate_tokenizer.py          ← Tokenizer validation
 │   ├── ulp_revalidate.py                  ← Replacement validation
 │   ├── ulp_benchmark_100.py               ← v0.1 benchmark
 │   ├── ulp_benchmark_v02.py               ← v0.2 benchmark
+│   ├── ulp_benchmark_mcp.py               ← MCP tool definitions benchmark
 │   ├── ulp_optimize.py                    ← Optimization tests
 │   └── ulp_diag.py                        ← Parquet diagnostic
+├── requirements.txt
 └── LICENSE
 ```
 

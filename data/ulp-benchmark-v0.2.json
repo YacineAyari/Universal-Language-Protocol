@@ -1,17 +1,19 @@
 {
   "tokenizer": "cl100k_base (tiktoken)",
-  "version": "v0.2",
+  "version": "v0.3",
   "optimizations": [
     "Space instead of · for type+value composition",
     "Removed tgt· prefix (txt/doc/src/dat standalone)",
     "Literal content in English inside [ ]",
-    "Direct numbers instead of tri/pent/dek when cheaper"
+    "Direct numbers instead of tri/pent/dec when cheaper",
+    "Lexicon fix: ita->it, ara->arb, dek->dec (1 token with leading space)",
+    "Strict bijection: neg->not, cert alone replaces cert exp; zh/ja added (lexicon v0.3)"
   ],
   "pairs_count": 110,
   "total_tokens_natural": 1600,
-  "total_tokens_ulp": 1066,
+  "total_tokens_ulp": 1064,
   "global_ratio": 1.5,
-  "global_saving_pct": 33.4,
+  "global_saving_pct": 33.5,
   "median_ratio": 1.43,
   "min_ratio": 0.67,
   "max_ratio": 6.33,
@@ -30,8 +32,8 @@
     "translation": {
       "count": 10,
       "avg_tokens_natural": 12.6,
-      "avg_tokens_ulp": 6.3,
-      "avg_ratio": 2.17,
+      "avg_tokens_ulp": 6.2,
+      "avg_ratio": 2.23,
       "min_ratio": 1.0,
       "max_ratio": 4.25
     },
@@ -54,10 +56,10 @@
     "system_prompt": {
       "count": 10,
       "avg_tokens_natural": 31.9,
-      "avg_tokens_ulp": 17.0,
-      "avg_ratio": 2.12,
+      "avg_tokens_ulp": 16.9,
+      "avg_ratio": 2.18,
       "min_ratio": 1.1,
-      "max_ratio": 5.45
+      "max_ratio": 6.0
     },
     "multi_step": {
       "count": 10,
@@ -103,7 +105,7 @@
       "count": 8,
       "avg_tokens_natural": 10.0,
       "avg_tokens_ulp": 6.5,
-      "avg_ratio": 1.7,
+      "avg_ratio": 1.69,
       "min_ratio": 1.0,
       "max_ratio": 2.57
     },
@@ -276,7 +278,7 @@
       "category": "translation",
       "source_lang": "fr",
       "natural": "Traduis ce document technique du français vers l'anglais sans simplifier le vocabulaire",
-      "ulp": "trad fra eng doc tech neg simp",
+      "ulp": "trad fra eng doc tech not simp",
       "tokens_natural": 19,
       "tokens_ulp": 7,
       "ratio": 2.71,
@@ -287,11 +289,11 @@
       "category": "translation",
       "source_lang": "en",
       "natural": "Can you translate this to Italian and keep it concise?",
-      "ulp": "trad ita txt short",
+      "ulp": "trad it txt short",
       "tokens_natural": 11,
-      "tokens_ulp": 5,
-      "ratio": 2.2,
-      "saving_pct": 54.5
+      "tokens_ulp": 4,
+      "ratio": 2.75,
+      "saving_pct": 63.6
     },
     {
       "id": "trad-07",
@@ -540,11 +542,11 @@
       "category": "system_prompt",
       "source_lang": "fr",
       "natural": "Tu es un assistant spécialisé en droit français. Réponds de manière précise et cite tes sources. Si tu n'es pas sûr, dis-le clairement. Ne donne jamais de conseil juridique définitif. Réponds en français. Utilise un ton professionnel.",
-      "ulp": "imag exp jur fra pro cert exp neg def lang fra",
+      "ulp": "imag exp jur fra pro cert not def lang fra",
       "tokens_natural": 60,
-      "tokens_ulp": 11,
-      "ratio": 5.45,
-      "saving_pct": 81.7
+      "tokens_ulp": 10,
+      "ratio": 6.0,
+      "saving_pct": 83.3
     },
     {
       "id": "sys-02",
@@ -562,7 +564,7 @@
       "category": "system_prompt",
       "source_lang": "en",
       "natural": "You are a medical information assistant. Never diagnose conditions. Always recommend consulting a healthcare professional. Use clear, non-technical language.",
-      "ulp": "imag exp med neg [diagnosis] lim [recommend professional] simp",
+      "ulp": "imag exp med not [diagnosis] lim [recommend professional] simp",
       "tokens_natural": 26,
       "tokens_ulp": 14,
       "ratio": 1.86,
